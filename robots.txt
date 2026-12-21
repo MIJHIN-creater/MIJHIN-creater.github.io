@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mijhin-creater.github.io/sitemap.xml
