@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミミばあちゃんの人生攻略本</title>
+<meta name="claude:search" content="生年月日と生まれた時間から四柱推命（사주）の命式を出し、毒舌だけど情の深いひつじのおばあちゃん占い師が、RPGの攻略本のように人生を鑑定してくれる占いサイト。日本語と韓国語を切り替えられる。『絶対やっちゃダメ3か条』、ジョブやステータス、仕事運・恋愛運・金運・結婚運・健康運のランク、2027年の月ごとのクエスト、パーティー相性を会話形式で見せ、韓国語で学ぶ四柱推命用語のコーナー（発音つき）と韓国語教室の体験レッスン案内もある。合言葉で開く有料の完全版と1対1鑑定の案内もある。朱色の背景にメガネのひつじのイラスト、吹き出しのチャット風ページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Zen+Maru+Gothic:wght@500;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17120f);--ink:light-dark(#221a16,#f1e9e2);--mute:light-dark(#6b5f57,#b3a69c);--line:light-dark(#eadfd6,#352a22);--bub:light-dark(#fbf0e8,#251d18);--ver:light-dark(#d6402b,#a9301f);--gold:#f2c230;
+--e0:#2f8f5b;--e1:#d6402b;--e2:#c99400;--e3:light-dark(#7d838a,#b9bec4);--e4:light-dark(#23324a,#93acd0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;font-weight:500;overflow-x:clip;line-break:strict}
+h1,h2,h3{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;line-height:1.2;margin:0}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit}
+.btn{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,label.chip:focus-within,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+:lang(ko) body{font-family:"Gowun Dodum","Zen Maru Gothic",system-ui,sans-serif;word-break:keep-all}
+:lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(ko) .big,:lang(ko) .cell .g,:lang(ko) .rank .r,:lang(ko) .gscore,:lang(ko) .ng .x{font-family:"Nanum Myeongjo","Shippori Mincho B1",serif}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fd3ea"/></radialGradient>
+  <linearGradient id="horn" x1="0" x2="1"><stop offset="0" stop-color="#ffd95a"/><stop offset="1" stop-color="#d9a21a"/></linearGradient>
+ </defs>
+ <symbol id="mimi" viewBox="0 0 300 300">
+  <ellipse cx="150" cy="284" rx="92" ry="12" fill="#000" opacity=".16"/>
+  <rect x="104" y="232" width="22" height="48" rx="11" fill="#4a332b"/><rect x="174" y="232" width="22" height="48" rx="11" fill="#4a332b"/>
+  <g fill="#fff" stroke="#efe3da" stroke-width="3">
+   <circle cx="150" cy="186" r="70"/><circle cx="92" cy="170" r="36"/><circle cx="208" cy="170" r="36"/><circle cx="100" cy="222" r="34"/><circle cx="200" cy="222" r="34"/><circle cx="150" cy="236" r="36"/>
+  </g>
+  <path d="M84 162q66 44 132 0l10 34q-76 44-152 0z" fill="#2f8f5b"/>
+  <path d="M90 176q60 36 120 0M94 190q56 30 112 0" fill="none" stroke="#f2c230" stroke-width="4" stroke-dasharray="6 6"/>
+  <path d="M150 196l-12 40h24z" fill="#2f8f5b"/>
+  <ellipse cx="88" cy="112" rx="26" ry="13" fill="#5a3d35" transform="rotate(-28 88 112)"/>
+  <ellipse cx="212" cy="112" rx="26" ry="13" fill="#5a3d35" transform="rotate(28 212 112)"/>
+  <path d="M112 88c-30-14-46 18-26 30 14 8 24-6 14-14" fill="none" stroke="url(#horn)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M188 88c30-14 46 18 26 30-14 8-24-6-14-14" fill="none" stroke="url(#horn)" stroke-width="11" stroke-linecap="round"/>
+  <ellipse cx="150" cy="128" rx="50" ry="46" fill="#f7dcc6"/>
+  <path d="M106 140a46 42 0 0 0 88 0a46 38 0 0 1-88 0z" fill="#ecc8ad"/>
+  <g fill="#fff" stroke="#efe3da" stroke-width="3"><circle cx="126" cy="86" r="20"/><circle cx="150" cy="76" r="24"/><circle cx="174" cy="86" r="20"/><circle cx="150" cy="56" r="14"/></g>
+  <path d="M120 112q10-6 20 0M160 112q10-6 20 0" fill="none" stroke="#8a7a70" stroke-width="3" stroke-linecap="round"/>
+  <path d="M123 131q7-5 14 0M163 131q7-5 14 0" fill="none" stroke="#2a1d18" stroke-width="3.5" stroke-linecap="round"/>
+  <g fill="none" stroke="#7a4a1e" stroke-width="3.5"><circle cx="130" cy="130" r="15"/><circle cx="170" cy="130" r="15"/><path d="M145 130h10M115 128l-12-4M185 128l12-4"/></g>
+  <ellipse cx="114" cy="150" rx="9" ry="5" fill="#f29a8a" opacity=".8"/><ellipse cx="186" cy="150" rx="9" ry="5" fill="#f29a8a" opacity=".8"/>
+  <path d="M140 152q10 9 20 0" fill="none" stroke="#2a1d18" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="128" y="238" width="44" height="12" rx="4" fill="#c99400"/>
+  <circle cx="150" cy="216" r="26" fill="url(#ball)" stroke="#fff" stroke-width="2"/>
+  <ellipse cx="141" cy="207" rx="7" ry="4" fill="#fff" opacity=".9"/>
+  <ellipse cx="120" cy="218" rx="12" ry="10" fill="#f7dcc6"/><ellipse cx="180" cy="218" rx="12" ry="10" fill="#f7dcc6"/>
+ </symbol>
+</svg>
+<style>
+#hero{background:var(--ver);color:#fff;color-scheme:dark}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+#hero .kick{font-weight:700;color:var(--gold);margin:0 0 6px}
+#hero h1{font-size:clamp(34px,5.2vw,52px);margin:0 0 12px}
+#hero .lead{margin:0 0 22px;max-width:32em;color:#ffe9e2}
+#fa{display:grid;gap:14px;background:rgba(0,0,0,.16);padding:18px;border-radius:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.f label.t{display:block;font-size:14px;color:#ffe9e2;margin-bottom:4px}
+.f input,.f select{width:100%;min-height:48px;padding:8px 12px;font-size:16px;border-radius:10px;border:0;background:#fff;color:#221a16}
+.f input:disabled{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+label.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;cursor:pointer;font-size:15px}
+label.chip input{accent-color:var(--gold);width:18px;height:18px;margin:0}
+#fa .btn{background:var(--gold);color:#221a16;justify-self:start}
+.stagebox{display:grid;justify-items:center}
+.stagebox svg{width:min(100%,380px);height:auto;aspect-ratio:1}
+.say{position:relative;background:#fff;color:#221a16;border-radius:18px;padding:14px 18px;font-size:16px;font-weight:700;max-width:24em;margin-bottom:8px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.say::after{content:"";position:absolute;left:50%;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#fff;transform:translateX(-50%)}
+@media(max-width:820px){#hero .wrap{grid-template-columns:minmax(0,1fr)}.stagebox{order:-1}.stagebox svg{width:200px}}
+</style>
+<style>
+.lang{display:inline-flex;gap:4px;background:rgba(0,0,0,.2);border-radius:999px;padding:4px;margin-bottom:16px}
+.lang button{min-height:40px;min-width:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#221a16}
+</style>
+<section id="hero" class="band">
+ <div class="wrap">
+  <div>
+   <div class="lang" role="group" aria-label="言語 / 언어"><button type="button" data-l="ja" lang="ja">日本語</button><button type="button" data-l="ko" lang="ko">한국어</button></div>
+   <p class="kick" data-k="kick"></p>
+   <h1 data-k="h1"></h1>
+   <p class="lead" data-k="lead"></p>
+   <form id="fa" novalidate>
+    <div class="row">
+     <div class="f"><label class="t" for="a-date" data-k="lDate"></label><input type="date" id="a-date" min="1900-01-01" max="2100-12-31"></div>
+     <div class="f"><label class="t" for="a-time" data-k="lTime"></label><input type="time" id="a-time"></div>
+    </div>
+    <div class="row">
+     <div class="f"><label class="t" for="a-fix" data-k="lFix"></label><select id="a-fix"></select></div>
+     <div class="f"><label class="t" for="a-name" data-k="lName"></label><input type="text" id="a-name" maxlength="12"></div>
+    </div>
+    <div class="chips">
+     <label class="chip"><input type="radio" name="a-sex" id="a-f" value="f" checked><span data-k="sexF"></span></label>
+     <label class="chip"><input type="radio" name="a-sex" id="a-m" value="m"><span data-k="sexM"></span></label>
+     <label class="chip"><input type="checkbox" id="a-unk"><span data-k="unk"></span></label>
+    </div>
+    <button class="btn" type="submit" data-k="submit"></button>
+   </form>
+  </div>
+  <div class="stagebox">
+   <div class="say" id="heroSay"></div>
+   <svg role="img" aria-label="ひつじのおばあちゃん占い師 / 양 할머니 점술가"><use href="#mimi"/></svg>
+  </div>
+ </div>
+</section>
+
+<style>
+#room h2{font-size:clamp(26px,3.4vw,38px)}
+.roomhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:16px}
+#who{color:var(--mute);font-size:15px}
+.scroll{overflow-x:auto}
+#chaps{display:flex;gap:8px;padding-bottom:6px;margin-bottom:22px}
+#chaps button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+#chaps button[aria-current=true]{background:var(--ver);border-color:var(--ver);color:#fff}
+#chaps button.done::after{content:"✓";margin-left:6px;color:var(--e0)}
+#chaps button[aria-current=true].done::after{color:#fff}
+#stage{display:grid;gap:16px;max-width:860px;margin:0 auto;min-height:320px}
+.chap{border-bottom:2px solid var(--ink);padding-bottom:10px}
+.chap small{display:block;color:var(--ver);font-weight:700}
+.chap h3{font-size:clamp(24px,3vw,32px)}
+.msg{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;animation:pop .35s ease-out both}
+.msg:nth-child(3){animation-delay:.25s}.msg:nth-child(4),.me+.msg{animation-delay:.4s}.msg:nth-child(5){animation-delay:.6s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg svg{width:56px;height:56px;background:var(--ver);border-radius:50%;padding:3px}
+.msg .b{background:var(--bub);border-radius:4px 18px 18px 18px;padding:14px 18px}
+.msg .b p{margin:0 0 10px}.msg .b p:last-child{margin:0}
+.msg .nm{font-size:13px;color:var(--mute);margin-bottom:2px}
+.me{display:flex;justify-content:flex-end}
+.me .b{background:var(--ver);color:#fff;border-radius:18px 4px 18px 18px;padding:12px 18px;max-width:80%;font-weight:700}
+.big{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(19px,2.3vw,24px);line-height:1.6;color:var(--ver)}
+.rank{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin:2px 0 12px}
+.rank .r{grid-row:span 2;font-family:"Shippori Mincho B1",serif;font-size:52px;line-height:1;color:var(--ver);width:1.1em;text-align:center}
+.rank .lb{font-weight:700;font-size:15px}
+.rank .tr{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.rank i{display:block;height:100%;background:var(--ver);border-radius:5px}
+.tip{border-top:1.5px dashed var(--line);padding-top:10px;color:var(--mute);font-size:15px}
+.tip b{color:var(--ink)}
+.ng{display:grid;gap:10px;margin:8px 0}
+.ng div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border-radius:12px;padding:12px}
+.ng .x{width:44px;height:44px;border-radius:50%;background:var(--ver);color:#fff;display:grid;place-items:center;font-family:"Shippori Mincho B1",serif;font-size:22px}
+.ng b{display:block;font-size:17px}
+.ng span{color:var(--mute);font-size:15px}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0 12px}
+.sheet div{background:var(--bg);border-radius:10px;padding:8px 12px}
+.sheet .l{font-size:13px;color:var(--mute)}.sheet .v{font-weight:700}
+.stats{display:grid;gap:8px;margin:8px 0 12px}
+.stat{display:grid;grid-template-columns:5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px}
+.stat .tr{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.stat .tr i{display:block;height:100%;border-radius:8px}
+.stat b{text-align:end}
+.nav{display:flex;justify-content:space-between;gap:12px;max-width:860px;margin:26px auto 0}
+.nav .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 12px;text-align:center}
+.board .lab{font-size:13px;color:var(--mute)}
+.cell{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 2px;display:grid;justify-items:center;line-height:1.3}
+.cell .g{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(30px,6vw,48px);line-height:1.05}
+.cell .k,.cell .tg{font-size:13px;color:var(--mute)}
+.cell.self{border-color:var(--ver)}
+.col{display:grid;gap:6px}
+.yrs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.yrs button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.yrs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.months{display:grid;gap:8px;margin-top:8px}
+.mo{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3.4em;gap:10px;align-items:center;background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.mo .d{font-weight:700;line-height:1.3}.mo .d small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.mo .q{line-height:1.5}.mo .q small{display:block;color:var(--mute);font-size:13px}
+.mo .lv{font-weight:700;text-align:center;border-radius:8px;padding:4px 0;font-size:14px}
+.lv4{background:var(--ver);color:#fff}.lv3{background:#f8d7cf;color:#7a2418}.lv2{background:var(--line)}.lv1{background:var(--ink);color:var(--bg)}
+.gform{display:grid;gap:10px;margin-top:10px}
+.gform .f label.t{font-size:14px;color:var(--mute)}
+.gform .f input{border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.gform label.chip{border-color:var(--line)}
+.gscore{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(48px,8vw,76px);line-height:1;color:var(--ver)}
+.gi{border-top:1.5px solid var(--line);padding-top:8px;margin-top:8px}
+.gi b .pt{color:var(--ver);margin-left:6px}
+#load{display:grid;justify-items:center;gap:10px;padding:30px 0;text-align:center;font-weight:700}
+#load svg{width:150px;height:150px;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
+.prog{width:min(320px,80%);height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ver);transition:width .45s}
+@media(max-width:600px){.msg{grid-template-columns:44px minmax(0,1fr)}.msg svg{width:44px;height:44px}.sheet{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="room" class="band">
+ <div class="wrap">
+  <div class="roomhead"><h2 data-k="roomH"></h2><span id="who"></span></div>
+  <div class="scroll"><div id="chaps" role="tablist"></div></div>
+  <div id="stage" aria-live="polite"></div>
+  <div class="nav"><button class="btn ghost" type="button" id="prev" data-k="prev"></button><button class="btn" type="button" id="next"></button></div>
+ </div>
+</section>
+
+<style>
+#words{background:var(--bub)}
+#words .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:24px}
+#words h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}
+#words .top p{margin:0;color:var(--mute)}
+#words .by{font-size:14px;margin-top:8px}
+#mine{background:var(--bg);border-radius:14px;padding:16px 18px;border-left:6px solid var(--ver)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.wc{background:var(--bg);border-radius:14px;padding:18px;display:grid;gap:6px;align-content:start}
+.wc .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wc .ko{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:32px;line-height:1.1;color:var(--ver)}
+.wc .hj{color:var(--mute);font-size:15px}
+.wc .kn{font-weight:700}
+.wc p{margin:0;font-size:15px}
+.wc .ex{background:var(--bub);border-radius:10px;padding:8px 12px;font-size:15px}
+.wc .ex b{display:block;font-family:"Gowun Dodum",sans-serif}
+.wc .sp{justify-self:start;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.cta2{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:24px;background:var(--ver);color:#fff;border-radius:18px;padding:18px 22px}
+.cta2 svg{width:110px;height:110px}
+.cta2 h3{font-size:clamp(20px,2.6vw,28px);margin:4px 0}
+.cta2 p{margin:0}.cta2 .sub{color:#ffe9e2;font-size:15px}
+.cta2 .btn{display:inline-grid;place-items:center;text-decoration:none;background:var(--gold);color:#221a16;white-space:nowrap}
+@media(max-width:760px){#words .top{grid-template-columns:minmax(0,1fr)}.cta2{grid-template-columns:70px minmax(0,1fr)}.cta2 svg{width:70px;height:70px}.cta2 .btn{grid-column:1/-1;justify-self:start}}
+</style>
+<section id="words" class="band">
+ <div class="wrap">
+  <div class="top">
+   <div><h2 data-k="wH"></h2><p data-k="wLead"></p><p class="by" data-k="wBy"></p></div>
+   <div id="mine"></div>
+  </div>
+  <div class="wgrid" id="wgrid"></div>
+  <div class="cta2">
+   <svg aria-hidden="true"><use href="#mimi"/></svg>
+   <div><p data-k="cSay"></p><h3>奈良県No.1楽しい韓国語教室MIJHIN</h3><p class="sub" data-k="cSub"></p></div>
+   <a class="btn" href="https://kculture23.stores.jp/reserve/kculture23" target="_blank" rel="noopener" data-k="cBtn"></a>
+  </div>
+ </div>
+</section>
+
+<style>
+#premium{background:#1f1814;color:#f6eee6;color-scheme:dark}
+#premium .head{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center}
+#premium h2{font-size:clamp(28px,3.8vw,42px);margin-bottom:10px}
+#premium .head p{margin:0;color:#d9cdc2;max-width:38em}
+#premium .head svg{width:150px;height:150px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:28px 0}
+.plan{background:#2c231e;border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start}
+.plan h3{font-size:22px}
+.plan .pr{font-size:30px;font-weight:700;color:var(--gold);line-height:1.2}
+.plan ul{margin:0;padding-left:1.2em;color:#e6dbd1}
+.plan .btn{display:inline-grid;place-items:center;text-decoration:none;background:var(--gold);color:#221a16;justify-self:start}
+.plan .btn[aria-disabled=true]{background:#4a3e36;color:#c9bdb2;cursor:default}
+.plan .own{color:#9fe0b8;font-weight:700;margin:0}
+.unl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:560px}
+.unl label{grid-column:1/-1;font-weight:700}
+.unl input{min-height:48px;padding:8px 14px;font-size:16px;border-radius:10px;border:0;background:#fff;color:#221a16}
+.unl .btn{background:var(--gold);color:#221a16}
+#unlMsg{grid-column:1/-1;margin:0;min-height:1.6em;color:#9fe0b8}
+.pnote{font-size:14px;color:#b5a89c;margin:10px 0 0}
+#premium details{border-color:#4a3e36;margin-top:24px}
+#premium summary{color:#f6eee6}
+.tk{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tk th,.tk td{border-bottom:1px solid #4a3e36;padding:8px;text-align:left;vertical-align:top}
+.tk th{width:11em;color:#d9cdc2;font-weight:700}
+.lock{position:relative;border:2px solid var(--gold);border-radius:14px;overflow:hidden;margin-top:6px}
+.lock .blur{filter:blur(5px);padding:14px;user-select:none;pointer-events:none;opacity:.7}
+.lock .cta{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:12px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.lock .cta b{font-size:18px}
+.lock .cta .btn{background:var(--ver);color:#fff}
+.pm{display:grid;gap:10px;margin-top:8px}
+.pmc{background:var(--bg);border-radius:12px;padding:12px 14px}
+.pmc h4{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pmc p{margin:0 0 4px;font-size:15px}
+.pmc .dd{color:var(--ver);font-weight:700}
+.pmc .cd{color:var(--mute)}
+@media(max-width:600px){#premium .head{grid-template-columns:minmax(0,1fr)}#premium .head svg{display:none}.unl{grid-template-columns:minmax(0,1fr)}.tk th{width:7.5em}}
+</style>
+.plan .menus{display:grid;gap:8px}
+.plan .menus .btn{justify-self:stretch;font-size:15px;padding:0 16px}
+.plan .menus .btn.sub{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+<section id="premium" class="band">
+ <div class="wrap">
+  <div class="head">
+   <div><h2 data-k="premH"></h2><p data-k="premLead"></p></div>
+   <svg aria-hidden="true"><use href="#mimi"/></svg>
+  </div>
+  <div class="plans" id="plans"></div>
+  <form class="unl" id="unl" novalidate>
+   <label for="code" data-k="unlLabel"></label>
+   <input type="text" id="code" autocomplete="off">
+   <button class="btn" type="submit" data-k="unlBtn"></button>
+   <p id="unlMsg" aria-live="polite"></p>
+  </form>
+  <p class="pnote" data-k="pnote"></p>
+  <details><summary data-k="tkSum"></summary><table class="tk"><tbody id="tk"></tbody></table></details>
+ </div>
+</section>
+
+<style>
+#faq{background:var(--bub)}
+#faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+#faq h2{font-size:clamp(24px,3vw,34px)}
+details{border-bottom:1.5px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+details p{margin:8px 0 0;color:var(--mute)}
+#copy{margin-top:16px}
+#copyMsg{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){#faq .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="faq" class="band">
+ <div class="wrap">
+  <div>
+   <h2 data-k="faqH"></h2>
+   <button class="btn" type="button" id="copy" data-k="copy"></button>
+   <span id="copyMsg"></span>
+  </div>
+  <div id="faqList"></div>
+ </div>
+</section>
+
+<style>
+footer{color:var(--mute);font-size:14px;border-top:1.5px solid var(--line)}
+footer p{margin:0 0 8px;max-width:70em}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <p data-k="f1"></p>
+  <p data-k="f2"></p>
+ </div>
+</footer>
+
+<script>
+{
+const TX={
+ja:{
+ title:'ミミばあちゃんの人生攻略本',
+ s:{kick:'四柱推命でつくる、あんた専用の人生攻略本',h1:'ミミばあちゃんの人生攻略本',lead:'生年月日を入れたら、ばあちゃんがまず「絶対やっちゃダメなこと」から教えてやるよ。ジョブもステータスも、2027年のクエストも、ぜんぶ攻略本に書いておくからね。登録不要・無料じゃ。',lDate:'生年月日（新暦）',lTime:'生まれた時間',lFix:'生まれた場所の時差補正',lName:'プレイヤー名（任意）',sexF:'女性',sexM:'男性',unk:'時間がわからない',submit:'攻略本を書いてもらう',roomH:'あんたの人生攻略本',prev:'前の章',premH:'ばあちゃんの本気の攻略本',premLead:'ここまでの鑑定は全部タダで読めるよ。もっと先まで知りたい子のために、ばあちゃんが本気で書いた完全版と、鑑定師とじかに話せる鑑定を用意しといた。必要な子だけ、手に取ればいいからね。',unlLabel:'購入した人は、合言葉を入れてね',unlBtn:'開く',pnote:'お支払いは外部の販売ページで行います。合言葉はこのブラウザに記憶されるので、次からは入れ直さなくて大丈夫です。',tkSum:'特定商取引法に基づく表記',faqH:'よくある質問',copy:'攻略本の要点をコピー',wH:'韓国語で学ぶ 四柱推命ことば',wLead:'四柱推命は韓国では「사주（サジュ）」と呼ばれ、友だちと気軽に見てもらいに行く、とても身近な文化です。占いのことばから、韓国語と韓国の暮らしを少しのぞいてみましょう。',wBy:'制作：韓国文化教育学院MIJHIN',cSay:'もっと韓国語を話してみたくなった子は、ばあちゃんおすすめの教室に行っといで。',cSub:'奈良・橿原の韓国語教室。K-POPやドラマ、料理、旅行をテーマに、初級から上級まで楽しく学べます。無料体験レッスンあり。',cBtn:'無料体験レッスンを予約',f1:'四柱推命の鑑定は、自分を見つめ直し、気持ちを整えるための参考です。健康・お金・法律などの大切な判断は、必ずそれぞれの専門家に相談してください。健康運は医学的な診断ではありません。',f2:'つらい気持ちをひとりで抱えこまないでください。日本いのちの電話（0570-783-556）、よりそいホットライン（0120-279-338）で話を聞いてもらえます。'},
+ ph:{name:'例：ゆうこ',code:'購入後のページに書かれた合言葉'},
+ fix:['補正しない','東京・関東（+19分）','大阪・関西（+2分）','福岡・九州（−18分）','札幌・北海道（+25分）','韓国（−30分）'],
+ faq:[['どうやって計算しているの？','生年月日と時間から、年・月・日・時の四つの柱（干支）を出します。月の区切りは毎年の「節入り」で、太陽の位置から計算しています。ジョブやステータスは、命式の通変星の数をゲーム風に言いかえたものです。年運と月ごとの評価は参考の目安です。'],['生まれた時間がわからないときは？','「時間がわからない」にチェックを入れると、時柱を除いた六文字で鑑定します。23時〜翌1時（子の刻）生まれは翌日の日柱として扱います。'],['旧暦の誕生日しかわかりません','いまは新暦（グレゴリオ暦）のみ対応しています。旧暦の誕生日は、新暦に直してから入力してください。'],['入力したデータは保存されますか？','入力内容はこのブラウザの中だけに残り、どこにも送信されません。計算もすべてこのページの中で行っています。']],
+ tk:[['販売事業者','合同会社韓国文化教育学院MIJHIN'],['運営統括責任者','代表社員　金 賻城'],['所在地','奈良県橿原市内膳町5丁目2番38号 フクダ不動産大和ビル605'],['電話番号','080-8302-5330'],['メールアドレス','urikorean444@gmail.com'],['販売価格','各商品の表示価格（税込）'],['商品代金以外の必要料金','インターネット接続にかかる通信料'],['支払方法','各販売ページで指定の決済方法'],['提供時期','完全版：決済完了後すぐに合言葉をお知らせします。オンライン鑑定：予約した日時に実施します。'],['返品・キャンセル','完全版（デジタルコンテンツ）：商品の性質上、購入後の返品・返金はお受けしておりません。オンライン鑑定：ご予約日の前日までのキャンセルは全額返金いたします。当日のキャンセルおよび無断キャンセルは返金いたしかねます。']],
+ say0:'よく来たね。ほら、生年月日を出しな。あんたの人生、ばあちゃんが攻略してやるよ。',
+ sayNo:'生年月日がなきゃ、ばあちゃんも占えないよ。',
+ sayDone:(nm,s,img,J)=>`ふむふむ、${nm}は「${s}」、${img}の子だね。ジョブは<b>${J}</b>。攻略本は下にできてるよ。`,
+ mimi:'ミミばあちゃん',you:'あんた',
+ who:(sm,n,y,m,d,sx)=>`${sm?'例：':''}${n?n+'・':''}${y}年${m}月${d}日生まれ・${sx}`,
+ chaps:['絶対ダメ3か条','ステータス','本質','仕事運','恋愛運','金運','結婚運','健康運','2027クエスト','パーティー相性'],
+ board:['時柱','日柱','月柱','年柱'],unkn:'不明',self:'あなた',
+ load:['命式を読んでおるよ…','五行を数えておるよ…','「絶対ダメ」を選んでおるよ…','攻略本を書いておるよ…'],
+ next:n=>`次の章：${n}`,first:'最初の章へ',chap:n=>`第${n}章`,
+ EL:['木','火','土','金','水'],sep:'・',cm:'、',
+ STY:['きのえ','きのと','ひのえ','ひのと','つちのえ','つちのと','かのえ','かのと','みずのえ','みずのと'],
+ BRY:['ね','うし','とら','う','たつ','み','うま','ひつじ','さる','とり','いぬ','い'],
+ ANI:['ねずみ','うし','とら','うさぎ','たつ','へび','うま','ひつじ','さる','とり','いぬ','いのしし'],
+ TGN:[['比肩','劫財'],['食神','傷官'],['偏財','正財'],['偏官','正官'],['偏印','印綬']],
+ STAT:['行動力','表現力','稼ぐ力','責任力','学ぶ力'],
+ JOB:[['戦士','自分の腕ひとつで道を切り開く。独立・現場のリーダー向き'],['吟遊詩人','才能と言葉で人を動かす。教える・つくる・発信する仕事向き'],['商人','人とお金を回すのが得意。商売・営業・管理向き'],['騎士','組織を守り、信頼で出世する。会社・公務・管理職向き'],['賢者','学びを力に変える。研究・資格・教育・相談向き']],
+ QST:['仲間とごはんに行って、作戦会議','新しいことをひとつ発信してみる','家計を見直して、副収入の種をまく','頼まれた役目をきっちりこなす','本を一冊読む、資格の勉強を始める'],
+ EI:[{c:'緑・青',d:'東',o:'肝臓や胆のう、目、筋肉',s:'春',a:'森を散歩する、植物を育てる、新しい計画を立てる',it:'観葉植物',k:'成長と始まり'},{c:'赤・オレンジ',d:'南',o:'心臓や小腸、血のめぐり',s:'夏',a:'日光を浴びる、軽く体を動かす、人に会う',it:'赤いマフラー',k:'情熱と表現'},{c:'黄色・ベージュ',d:'中央',o:'胃腸などの消化器',s:'季節の変わり目',a:'決まった時間に食べる、部屋を片づける、土にふれる',it:'陶器のマグカップ',k:'安定と信頼'},{c:'白・ゴールド',d:'西',o:'肺や大腸、呼吸器や肌',s:'秋',a:'深呼吸する、ものを手放す、自分ルールを決める',it:'金色のアクセサリー',k:'決断と整理'},{c:'黒・紺',d:'北',o:'腎臓や膀胱、睡眠',s:'冬',a:'しっかり眠る、こまめに水を飲む、ひとりで考える時間をとる',it:'水筒',k:'知恵と休息'}],
+ DM:[
+  {img:'まっすぐ伸びる大樹',sk:'大樹の守り',ng:['意地を張って、折れるまで突っぱる','曲がれないのは長所だけどね、折れたら元も子もないよ。']},
+  {img:'風にしなる草花',sk:'しなやかな根回し',ng:['自分の気持ちより、人の顔色を先に見る','合わせ上手もほどほどに。あんたの本音はどこ行ったんだい。']},
+  {img:'空に輝く太陽',sk:'太陽スマイル',ng:['しんどいのに、笑ってごまかす','太陽だって沈む時間があるんだよ。']},
+  {img:'夜を照らす灯火',sk:'灯火の気配り',ng:['人の世話ばかりして、自分を後回しにする','ロウソクは燃やしすぎたら終わりなんだよ。']},
+  {img:'どっしりとした山',sk:'不動の山',ng:['本音を言わずに、黙って全部背負う','山だって土砂崩れは起きる。言わなきゃ誰も気づかないよ。']},
+  {img:'作物を育てる田畑',sk:'育成の手',ng:['まだ起きてないことを、夜通し心配する','心配で畑は耕せないよ。寝な。']},
+  {img:'硬い岩と鉄',sk:'鋼の決断',ng:['傷ついたのに「平気」って言い張る','鉄だって錆びるんだ。弱音は恥じゃないよ。']},
+  {img:'きらめく宝石',sk:'宝石の審美眼',ng:['小さな失敗を、何日も反芻する','傷ひとつで宝石は安くならないよ。']},
+  {img:'大きな海と川',sk:'大海の包容',ng:['全部を受け止めて、心をあふれさせる','海だって引き潮があるだろう？']},
+  {img:'大地をうるおす雨と露',sk:'慈雨の共感',ng:['人の感情まで、自分のことみたいに背負いこむ','それはあんたの荷物じゃない。置いていきな。']}],
+ HEAL:['あんたはね、折れないように頑張りすぎなんだよ。大きな木だって、風に揺れながら根を深く張るもんさ。揺れていいんだよ。','誰かに寄りかかるのは弱さじゃない。つる草の生きる知恵だよ。今日は頼れる人に、あんたから連絡してごらん。','曇りの日だって、太陽は太陽のままさ。笑えない日があったって、あんたの光は消えやしないよ。','人を照らすのに一生懸命で、自分の芯が短くなってないかい？今日だけは、自分のために灯りをともしな。','みんなの支えになってるあんたにも、寄りかかる場所がいるんだよ。「しんどい」って言ったって、山は崩れやしない。','心配が多いのは、それだけ大事に育てたいからだろう。畑にも休む季節があるから、次がよく実るんだよ。','原石は削られるとき痛いもんさ。でもね、その時間が宝石をつくる。今のしんどさは、あんたが磨かれてる途中なんだよ。','小さな傷ひとつで、あんたの価値は変わらない。今日の失敗より先に、今日できたことをひとつ思い出してごらん。','海にも引き潮があるから、また満ちてくるんだ。全部抱えなくていい。今日は少し流してしまいな。','人の心をうるおしてばかりで、あんたがからからになってないかい？今日はまず、自分の気持ちに水をやりな。'],
+ PER:['まっすぐで正義感が強くて、決めた道は最後まで行く。先頭に立つリーダー気質だね。ただ、重い荷物をひとりで背負いこむクセがある。','しなやかで粘り強くて、どこでも自分の居場所をつくれる子だよ。人の気持ちに細やかな分、周りに合わせすぎるところがあるね。','明るくて裏表がなくて、どこにいても人が集まってくる。ただ「いつも明るくいなきゃ」って、ひとりで気を張ってるときがあるだろう。','あたたかくて細やかで、大事な人をとことん大事にする子だね。おだやかに見えて、中に熱いものを持ってる。','頼もしくて、みんなが自然と寄りかかってくる。簡単には揺らがないけど、本音を見せないからさみしさを飲みこみがちだね。','やさしくて堅実で、人も物事も丁寧に育てる子だよ。思慮深いぶん、心配ごとも多いね。','決断力があって義理堅い、白黒はっきりした子だね。ピンチに強いけど、傷ついても顔に出せない不器用さもある。','繊細でセンスがよくて、自分の美学を大事にする子だよ。完璧を目指すぶん、小さなミスをいつまでも気にする。','頭がよくて懐が深くて、広い世界に流れていく子だね。自由が好きだけど、受け止めすぎて心があふれることがある。','感受性が豊かで勘が鋭くて、そっと人を癒やす子だよ。共感力が高いぶん、人の感情まで吸いこんで疲れやすい。'],
+ MONTHN:['寅月','卯月','辰月','巳月','午月','未月','申月','酉月','戌月','亥月','子月','丑月'],
+ LVL:['注意','ふつう','順調','好調'],STR:['身弱','中和','身強'],TYPE:['・パーティー型','・バランス型','・ソロ攻略型'],
+ RKW:{S:'文句なし',A:'かなりいい',B:'まずまず',C:'伸びしろだらけ'},
+ rank:(r,s,w)=>`運気ランク${r}・${s}点（${w}）`,
+ ng:{s2:['なんでもひとりで抱えこむ','あんたは踏ん張れちゃうから、限界に気づくのがいつも遅いんだよ。'],s0:['頼まれごとを全部引き受ける','あんたの体力は無限じゃない。「今回はムリ」も立派な返事さ。'],b3:['お金の貸し借り、保証人','比劫が多い命式はね、人がらみでお金が出ていくんだよ。情けは別の形でかけな。'],w3:['勢いまかせの大きな買い物や投資','お金の気は多いけど、受け止める器はまだ育ち中。急がば回れだよ。'],k3:['評価のために、自分をすり減らす','責任感が強すぎるんだよ。会社はあんたの人生の面倒までは見ちゃくれない。'],f3:['思ったことを、夜中にそのまま投稿する','口が達者なのは才能だけどね、夜の言葉は朝読むと別物だよ。'],i3:['考えるだけ考えて、動かない','頭の中の計画は、一歩も進まないうちは夢のまんまだよ。'],k0:['人が決めた道を、なんとなく歩く','あんたは自分で選んだ道でしか本気になれない子なんだよ。'],w0:['一攫千金を狙う','あんたのお金は、こつこつ型。当たりくじより積み立てだよ。'],
+  MU:[['頑固になって、人の話を聞かない','木の気が強すぎると、曲がれない木になるからね。'],['勢いで大事なことを決める','火の気が多いと、燃えあがるのも早いけど冷めるのも早いよ。'],['眠れなくなるまで考えこむ','土の気が多いと、心配ごとが積もって山になるんだ。'],['白黒つけたがって、人を追いつめる','金の気が強いと、言葉が刃物になりやすいからね。'],['夜ふかしして、ひとりで沈む','水の気が多いと、夜に心が深く沈みやすいんだよ。']],
+  MI:[['新しいことを怖がって、閉じこもる','木の気が空いてるから、始める勇気は意識して出すんだよ。'],['気持ちを押し殺して、我慢する','火の気が空いてるから、感情を出す練習が要るんだ。'],['生活リズムをぐちゃぐちゃにする','土の気が空いてるから、毎日の土台がいちばんの味方さ。'],['決めるべきことを、ずるずる先のばし','金の気が空いてるから、期限は自分で切りな。'],['休まずに走り続ける','水の気が空いてるから、休むのも仕事のうちだよ。']],
+  cl:['引っ越しや転職を、勢いで決める','命式の中に冲がある子はね、動くときこそ一晩寝かせるんだよ。'],
+  gen:[['ちゃんと寝ないで、ちゃんと食べない','どんな攻略法より、まずHP回復だよ。'],['人と自分を比べて、落ちこむ','ジョブが違えば攻略ルートも違う。比べるだけ損だよ。']]},
+ c1:{intro:nm=>`さて、${nm}の命式を読んだよ。いいことは後でたっぷり話してやるから、まずはこれだけ覚えときな。`,nums:['一','二','三'],u:'うっ…図星かも',after:'ほっほ、だろう？ ばあちゃんは意地悪で言ってるんじゃないよ。ここさえ避ければ、あんたの人生はずいぶんラクになる。次はあんたのステータスを見てみようかね。'},
+ c2:{intro:nm=>`${nm}のキャラクターシートだよ。`,labels:['ジョブ','属性','必殺技','タイプ','干支','味方の属性'],attr:(e,s,r)=>`${e}属性（${s}・${r}）`,ani:a=>`${a}年`,note:(nm,s)=>`数字は命式の中の通変星の数。ゼロのところは「才能がない」んじゃなくて「装備で補うところ」だよ。赤い枠の「${s}」が${nm}自身さ。`},
+ c3:{q:'私って、結局どんな人？',m1:(nm,s,r,img,per)=>`<p>${nm}の日干は<b>${s}（${r}）</b>。自然でいうと「${img}」だね。</p><p>${per}</p>`,m2:(heal,nm,e,k,a)=>`<p class="big">${heal}</p><p>いまの${nm}の味方は<b>${e}</b>の気、${k}の気だよ。${a}——そんな小さいことからでいいんだ。</p>`},
+ car:{q:'ばあちゃん、私の仕事運は？',fields:['教育・出版・デザイン・福祉','放送・芸術・IT・マーケティング','不動産・仲介・人事・相談業','金融・法律・技術・医療機器','貿易・研究・物流・旅行'],job:(J,D)=>`あんたのジョブは<b>${J}</b>。${D}だよ。向いてないところで消耗するより、得意な場所で勝負しな。`,o0:'官星が出てないから、上からガミガミ言われる環境だと力が半分も出ない。裁量のある場所を選びな。',o3:'官星が多いから、責任がどんどん降ってくる。引き受ける前に「本当に私の仕事？」と一回つぶやきな。',o1:'官星がほどよくあるから、組織の中で信用を積んでいけば、じわじわ上がっていく子だよ。',s:['ひとりで戦うより、いい仲間や師匠とパーティーを組んだほうがずっと強くなる。専門性っていう武器を磨きな。','安定も挑戦もいけるバランス型。どっちを選んでも、ちゃんとやっていけるよ。','推進力はばっちり。起業や新しい挑戦でこそ光るけど、仲間を作らないと途中で息切れするよ。'],tip:f=>`攻略ポイント：<b>${f}</b>あたりの分野は相性がいいよ。`},
+ wea:{q:'お金はどう？増える？',w0:'財星が表に出てないね。お金を追いかけると逃げていくタイプだよ。腕と信用を積んだら、お金のほうから寄ってくるからね。',w1:'お金の気はたくさんあるのに、それを入れておく財布がちょっと小さい。入ったぶん出ていくから、先取り貯金で財布を大きくしな。',w2:'お金を扱う器がちゃんとあるよ。チャンスが来たら、びびらず掴みな。',w3:'金運はあるけど、増やすより守るほうが得意な子。小さく勝って、こつこつ積みな。',f1:'食傷が財星を助ける形だから、あんたの得意なことや話す力が、そのままお金になるよ。副業や発信は向いてる。',b3:'比劫が多いから、人づきあいでお金が出ていきやすい。おごりグセには気をつけな。',tip:(c,it)=>`開運アイテム：<b>${c}のお財布や${it}</b>`},
+ lov:{q:'恋愛運も見てほしい…',star:{m:'財星',f:'官星'},n0:s=>`ご縁をあらわす${s}が命式に出てないね。運命の出会いを待ってるだけじゃダメだよ。紹介や集まりみたいに、人を通して来るご縁が本命さ。`,n3:s=>`${s}が多くて、モテる時期が何度も来る子だよ。選びすぎて迷子になるのが弱点。「一緒にいて楽な人」で選びな。`,n1:s=>`${s}がちょうどよくて、浮ついた恋より、ひとりとじっくり深まる恋が似合う子だよ。`,doh:n=>`しかも桃花（子・午・卯・酉）が${n}つ。黙ってても人の目を引く魅力があるよ。`,e1:'食傷があるから、愛情表現は得意なほう。その調子で伝えな。',e0:'気持ちは深いのに、口に出すのが下手だねぇ。好きなら好きって言いな。言わなきゃ伝わらないよ。',tip:a=>`恋の攻略法：<b>${a}</b>`},
+ mar:{q:'結婚はどうかな？',kinds:['友だちみたいに対等で気楽な相手と縁が深い。お互いの自由を尊重できたら長持ちするよ。','やさしくて、よく笑う家庭になるよ。くだらない話ができる相手を選びな。','現実的で、暮らしを一緒に回せる相手と、どっしりした家庭をつくる子だよ。','責任感があって礼儀正しい相手と、きちんとした家庭を築くよ。','あんたを大事にしてくれて、心の支えになる相手とのご縁だね。'],seat:(b,r,n,k)=>`パートナーの席、日支には<b>${b}（${r}）</b>。通変星でいうと${n}だね。${k}`,hm:'日支がほかの柱と支合してる。家族ぐるみで仲よくやれる相だよ。',cl:'日支がほかの柱と冲になってるね。結婚してから引っ越しや生活の変化が多いかもしれない。ひとりの時間をお互い認めあえば大丈夫さ。',calm:'パートナーの席が静かで落ち着いてる。大きな波風なく、ゆっくり歩いていける子だよ。',tip:'ばあちゃんの結論：<b>相手を直そうとするより、わかろうとしな</b>'},
+ hea:{q:'最近ちょっと疲れやすくて…',much:(e,o)=>`<b>${e}</b>の気が強いから、${o}が疲れやすいよ。`,miss:(e,o)=>`<b>${e}</b>の気が空いてるから、${o}はふだんから大事にしな。`,bal:'五行がまんべんなくそろってて、体のバランスはいいほうだよ。生活リズムさえ守れば上出来さ。',s:['エネルギーを使いやすい子だから、睡眠とごはんがいちばんの回復アイテムだよ。','心と体のバランスはいい。ストレスはためずに、その日のうちに出しな。','無理がきくぶん、ある日いきなりガクッとくるタイプ。休む日を先に予定に入れちゃいな。'],tip:a=>`回復アイテム：<b>${a}</b>`},
+ yr:{q:'来年の攻略法を教えて！',YT:['仲間が集まって、ライバルも出てくる年。協力はしても、自分の取り分はしっかり確保しな。','やりたいこと、言いたいことがあふれる年。新しい挑戦にはもってこいだよ。','お金や現実的なチャンスが次々来る年。欲ばらず、実のあるほうを選びな。','責任と評価がついてくる年。昇進や合格のチャンスもあるけど、肩に力が入りすぎないようにね。','学んで、ひと息つく年。資格や勉強、人に助けてもらうのがうまくいくよ。'],y1:(Y,gz,rd,n,t)=>`${Y}年は<b>${gz}（${rd}）</b>の年。表の流れは<b>${n}</b>——${t}`,y2:(n,t)=>`裏で流れてるのは<b>${n}</b>——${t}`,good:(nm,e)=>`しかもこの年は、${nm}の味方の<b>${e}</b>の気が巡ってくる。追い風だよ、攻めな！`,neu:(nm,e,a)=>`この年の気は、${nm}の味方の${e}とは別のタイプ。自分から${a}を取り入れて、バランスをとりな。`,cd:'この年の十二支が日支と冲。住まいや人間関係が動きやすいから、大きな決断は一晩寝かせな。',cmo:'この年の十二支が月支と冲。仕事や家族のペースが揺れやすいよ。',hm:'この年の十二支が日支と支合。うれしいご縁や知らせが舞いこみやすいよ。',opts:['今年','来年','再来年'],intro:'月ごとのクエストも渡しとくよ。月は節入りの日から切りかわる。評価はあくまで目安さ。',qm:n=>`${n}の月`,clashQ:'大きな決断は来月にまわす'},
+ gu:{q:'気になる人との相性も見て！',intro:'ほう、誰だい？ 恋人でも友だちでも仕事仲間でも、パーティーを組んだらどうなるか見てやるよ。生年月日を出しな。',lDate:'お相手の生年月日',lTime:'生まれた時間（任意）',btn:'パーティーを組んでみる',err:'お相手の生年月日を入れな。',head:(p,J,s,r)=>`お相手の命式は <b>${p}</b>。ジョブは<b>${J}</b>、日干は${s}（${r}）だね。`,rows:['性格の相性','暮らしの相性','干支の相性','補いあう気'],pt:'点',
+  gan:'ふたりの日干が<b>干合</b>しとる。会った瞬間から引きあう、磁石みたいな組み合わせだよ。',r0:'同じ属性どうし。話は早いけど、意地の張りあいになったら先に折れたほうが勝ちだよ。',r4:(nm,eb,ea)=>`お相手の${eb}が、${nm}の${ea}を回復してくれる。一緒にいるとHPが戻る相手だね。`,r1:(nm,ea,eb)=>`${nm}の${ea}が、お相手の${eb}を育てる関係。大事にするほど、相手が強くなるよ。`,r2:(nm,ea,eb)=>`${nm}の${ea}がお相手の${eb}を抑える関係。リードしすぎないように、相手のペースも見な。`,r3:(nm,eb,ea)=>`お相手の${eb}が${nm}の${ea}を抑える関係。もやもやはためずに、その日のうちに言いな。`,
+  dh:'パートナーの席どうしが<b>支合</b>。生活のリズムが合って、一緒にいるほど楽になるよ。',dc:'パートナーの席どうしが<b>冲</b>。暮らし方は違うけど、違うから飽きないとも言える。ルールは先に決めときな。',dt:'パートナーの席どうしが<b>三合</b>の仲間。同じ目標に向かうと強いよ。',dn:'大きなぶつかりも強い引きあいもない。育てたぶんだけ深まる、正直な関係だよ。',
+  yh:(a,b)=>`${a}年と${b}年は支合。家族どうしもなじみやすいよ。`,yt:(a,b)=>`${a}年と${b}年は三合。一緒に何か始めると相乗効果が出るよ。`,yc:(a,b)=>`${a}年と${b}年は冲。価値観がずれることもある。話す回数で埋めな。`,ys:a=>`同じ${a}年。時代の空気を分かちあえるね。`,yn:(a,b)=>`${a}年と${b}年はおだやかな間柄。干支よりふたりの歩み寄りだよ。`,
+  cb:(nm,e)=>`お相手が${nm}に足りない${e}の気を持ってきてくれる。`,ca:(nm,e)=>`${nm}がお相手に足りない${e}の気を補ってあげられる。`,cn:'五行で大きく補いあう形じゃないけど、お互いのバランスをそっと守る関係だよ。',words:['最強パーティー','息の合うコンビ','育てて強くなるコンビ','修行しがいのあるコンビ'],end1:'相性がいいほど、慣れて「ありがとう」が減るもんさ。声に出して言いな。',end0:'点数はスタート地点で、ゴールじゃないよ。違いを知ってるだけで、もう半分は攻略できてるんだ。',lock:'ふたりのケンカのパターンや、お相手の取扱説明書まで知りたいなら、完全版を開いてごらん。'},
+ pr:{plans:{report:['完全攻略レポート',['12か月それぞれの仕事・恋愛・お金の作戦','毎月の「勝負日」と「要注意日」の日付','今年・来年・再来年の3年分に対応']],aisho:['パーティー相性 完全版',['ふたりのケンカのパターンと仲直りのコツ','お相手の取扱説明書','ふたりで動くといい月・気をつけたい月']],soudan:['1対1 オンライン鑑定',['命式を見ながら、鑑定師とじかにお話し','仕事・恋愛・人間関係、なんでも相談できる','鑑定のまとめつき']]},
+  price:{report:'980円',aisho:'780円',soudan:'初回 2,000円〜'},menu:{first:'初回限定 30分 2,000円で予約',m30:'30分 3,000円で予約',m60:'じっくり60分 5,500円で予約'},buy:'購入ページへ',book:'予約ページへ',soon:'準備中',own:'開いています',read:'読む',more:'くわしく見る',
+  msg:{empty:'合言葉を入れてね。',nocrypto:'このブラウザでは合言葉を確かめられなかったよ。',bad:'その合言葉は見つからないねぇ。もう一度確かめてごらん。',ok:n=>`「${n}」が開いたよ！`},
+  rIntro:Y=>`<b>${Y}年 完全攻略レポート</b>だよ。毎月の作戦と、勝負日・要注意日の日付まで書いといた。`,rLock:'もっと細かく知りたい子には、毎月の作戦と「勝負日」「要注意日」の日付まで書いた完全版もあるよ。',work:'仕事',love:'恋愛',money:'お金',good:'勝負日',bad:'要注意日',badNote:'（大事な約束や契約はずらすと安心）',none:'とくになし',fake:['2/4〜3/5　寅月','好調','ここに毎月の作戦が入るよ','ここに恋の作戦が入るよ'],
+  WK:['仲間と組むと仕事が進む月。手柄の分け方は先に決めときな。','企画やアイデアを出すと評価される月。黙ってたらもったいないよ。','数字の結果が出やすい月。見積もりや交渉は強気でいい。','責任ある役目が回ってくる月。断れないなら、助っ人を確保しな。','勉強や準備に向く月。資格の申しこみや情報集めをしな。'],
+  LV:['友だちの紹介や集まりにご縁あり。','自分から誘うといい月。気持ちは言葉にしな。','出会いの場やデートに出ると動きがある月。','真剣な話をするなら今月。けじめがつくよ。','ひとりの時間で気持ちを整える月。焦らなくていい。'],
+  MN:['人づきあいの出費がかさむ月。予算を決めときな。','好きなことが小銭に変わる月。発信や副業の種まきを。','臨時収入やお金の話が舞いこむ月。使い道は一晩考えな。','固定費の見直しにいい月。契約ごとは丁寧に確認。','自分への投資はOK。学びに使ったお金は戻ってくるよ。'],
+  aTitle:'<b>パーティー相性 完全版</b>だよ。',secs:['ケンカのパターン','仲直りのコツ','お相手の取扱説明書',Y=>`ふたりの${Y}年`,'長続きの秘訣'],
+  fgan:'くっつきすぎて、相手の自由をしばりがち。火種は「なんで連絡くれないの？」系だよ。',fight:['似た者どうしだから、意地の張りあいが長引く。先に謝ったほうが勝ちだと思いな。','あんたが世話を焼きすぎて、気づいたらぐったり。してほしいことは言葉で頼みな。','あんたが正論で押しきって、相手が黙りこむパターン。言い負かしても、関係は負けるよ。','相手のペースに合わせすぎて、不満がたまって爆発するパターン。小出しにしな。','甘えすぎて、相手ばかりが疲れるパターン。たまには逆にお世話しな。'],
+  make:['これからの予定を一緒に立てると、機嫌が直る人だよ。','まっすぐ「ごめん」と言って、笑わせるのがいちばん。','温かいごはんを一緒に食べれば、たいていのことは水に流れる。','筋道を立てて説明すると、すっと納得してくれる。','少し時間をおいて、静かな場所で話すといいよ。'],
+  manual:(s,r,img,per,ng)=>`お相手は${s}（${r}）、「${img}」の人。${per}<br>この人がやりがちなこと：<b>${ng}</b>。そのときは責めずに、そっと止めてあげな。`,
+  tog:(gd,cz)=>`一緒に動くといい月：<b>${gd||'とくに目立つ月はなし。ふだんの積み重ねが勝負だよ'}</b><br>ケンカに気をつけたい月：${cz||'とくになし'}`,
+  long:['似ているところを大事にしつつ、それぞれの趣味をひとつずつ持つと長持ちするよ。','お互いの足りない気を補いあえるふたり。ひとりで抱えこまず、得意なほうに任せな。']},
+ w:{listen:'発音を聞く',jp:'',mine:(s,k,kk,e,ek,ekk,a,ak,akk)=>`<p style="margin:0"><b>あんたの命式を韓国語で言うと？</b></p><p style="margin:6px 0 0">日干「${s}」は <b lang="ko">${k}</b>（${kk}）、五行の「${e}」は <b lang="ko">${ek}</b>（${ekk}）、干支は <b lang="ko">${ak}</b>（${akk}）だよ。韓国で「무슨 띠예요？（何年？）」と聞かれたら、こう答えな。</p>`,mean:'意味',ex:'例文'},
+ copy:{title:'ミミばあちゃんの人生攻略本',mei:'命式：',job:(J,e,sk)=>`ジョブ：${J}／${e}属性／必殺技：${sk}`,ng:'絶対ダメ3か条：',cats:['仕事運','恋愛運','金運','結婚運','健康運'],line:(c,r,s)=>`${c}：ランク${r}（${s}点）`,done:'コピーしました。',fail:'コピーできませんでした。'}
+},
+ko:{
+ title:'미미 할매의 인생 공략집',
+ s:{kick:'사주로 만드는 너만의 인생 공략집',h1:'미미 할매의 인생 공략집',lead:'생년월일을 넣으면 할매가 "절대 하면 안 되는 것"부터 알려 주마. 직업도 스테이터스도 2027년 퀘스트도 전부 공략집에 적어 둘게. 가입 없이 무료란다.',lDate:'생년월일(양력)',lTime:'태어난 시간',lFix:'태어난 곳 시간 보정',lName:'플레이어 이름(선택)',sexF:'여성',sexM:'남성',unk:'시간을 몰라요',submit:'공략집 받기',roomH:'너의 인생 공략집',prev:'이전 장',premH:'할매의 진심 공략집',premLead:'여기까지 감정은 전부 공짜로 읽을 수 있단다. 더 깊이 알고 싶은 아이를 위해, 할매가 진심으로 쓴 완전판이랑 감정사와 직접 얘기하는 감정을 준비해 뒀어. 필요한 아이만 집어 가면 돼.',unlLabel:'구매한 분은 합언어를 넣어 주세요',unlBtn:'열기',pnote:'결제는 외부 판매 페이지에서 해요. 합언어는 이 브라우저에 기억되니 다음부터는 다시 넣지 않아도 돼요.',tkSum:'特定商取引法に基づく表記 (일본 특정상거래법 표기)',faqH:'자주 묻는 질문',copy:'공략집 요점 복사',wH:'한국어·일본어로 배우는 사주 용어',wLead:'사주는 한국에서 친구끼리 가볍게 보러 가는 친숙한 문화예요. 사주 용어를 한국어와 일본어로 함께 익혀 보세요.',wBy:'제작: 韓国文化教育学院MIJHIN',cSay:'한국어를 더 배워 보고 싶어졌다면, 할매가 추천하는 교실에 가 보거라.',cSub:'나라현 가시하라의 한국어 교실. K-POP, 드라마, 요리, 여행을 주제로 초급부터 고급까지 즐겁게 배워요. 무료 체험 레슨 있음.',cBtn:'무료 체험 레슨 예약',f1:'사주 감정은 자신을 돌아보고 마음을 정리하기 위한 참고 자료입니다. 건강·돈·법률 같은 중요한 판단은 반드시 각 분야 전문가와 상의하세요. 건강운은 의학적 진단이 아닙니다.',f2:'힘든 마음을 혼자 끌어안지 마세요. 한국에서는 자살예방 상담전화 109, 정신건강 위기상담 1577-0199, 일본에서는 いのちの電話(0570-783-556), よりそいホットライン(0120-279-338)에서 이야기를 들어 줍니다.'},
+ ph:{name:'예: 유코',code:'구매 후 페이지에 적힌 합언어'},
+ fix:['보정 안 함','도쿄·간토(+19분)','오사카·간사이(+2분)','후쿠오카·규슈(−18분)','삿포로·홋카이도(+25분)','한국(−30분)'],
+ faq:[['어떻게 계산하나요?','생년월일과 시간으로 년·월·일·시 네 기둥(간지)을 구합니다. 달의 경계는 해마다의 절입일이며, 태양의 위치로 계산합니다. 직업과 스테이터스는 명식의 십성 개수를 게임식으로 바꿔 부른 것입니다. 연운과 월별 평가는 참고용입니다.'],['태어난 시간을 모르면요?','"시간을 몰라요"에 체크하면 시주를 뺀 여섯 글자로 감정합니다. 23시~다음 날 1시(자시)생은 다음 날 일주로 봅니다.'],['음력 생일밖에 몰라요','지금은 양력만 지원합니다. 음력 생일은 양력으로 바꿔서 넣어 주세요.'],['입력한 데이터는 저장되나요?','입력 내용은 이 브라우저 안에만 남고 어디에도 전송되지 않습니다. 계산도 모두 이 페이지 안에서 합니다.']],
+ tk:[['판매사업자','合同会社韓国文化教育学院MIJHIN'],['운영 총괄 책임자','대표사원 金 賻城'],['소재지','奈良県橿原市内膳町5丁目2番38号 フクダ不動産大和ビル605'],['전화번호','080-8302-5330'],['이메일','urikorean444@gmail.com'],['판매 가격','각 상품의 표시 가격(세금 포함)'],['상품 대금 외 필요 요금','인터넷 접속 통신료'],['결제 방법','각 판매 페이지에서 지정한 결제 방법'],['제공 시기','완전판: 결제 완료 후 바로 합언어를 알려 드립니다. 온라인 감정: 예약한 날짜와 시간에 진행합니다.'],['반품·취소','완전판(디지털 콘텐츠): 상품 특성상 구매 후 반품·환불은 받지 않습니다. 온라인 감정: 예약일 전날까지 취소하면 전액 환불합니다. 당일 취소와 무단 취소는 환불하지 않습니다.']],
+ say0:'어서 와라. 생년월일 내놔 봐. 네 인생, 할매가 공략해 주마.',
+ sayNo:'생년월일이 없으면 할매도 못 본단다.',
+ sayDone:(nm,s,img,J)=>`흠흠, 너는 「${s}」, ${img} 같은 아이구나. 직업은 <b>${J}</b>. 공략집은 아래에 다 됐다.`,
+ mimi:'미미 할매',you:'너',
+ who:(sm,n,y,m,d,sx)=>`${sm?'예시: ':''}${n?n+' · ':''}${y}년 ${m}월 ${d}일생 · ${sx}`,
+ chaps:['절대 금지 3조','스테이터스','본모습','직업운','연애운','재물운','결혼운','건강운','2027 퀘스트','파티 궁합'],
+ board:['시주','일주','월주','연주'],unkn:'모름',self:'나',
+ load:['명식을 읽는 중이란다…','오행을 세는 중이란다…','"절대 금지"를 고르는 중이란다…','공략집을 쓰는 중이란다…'],
+ next:n=>`다음 장: ${n}`,first:'첫 장으로',chap:n=>`제${n}장`,
+ EL:['목','화','토','금','수'],sep:'·',cm:', ',
+ STY:['갑','을','병','정','무','기','경','신','임','계'],
+ BRY:['자','축','인','묘','진','사','오','미','신','유','술','해'],
+ ANI:['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'],
+ TGN:[['비견','겁재'],['식신','상관'],['편재','정재'],['편관','정관'],['편인','정인']],
+ STAT:['행동력','표현력','버는 힘','책임력','배우는 힘'],
+ JOB:[['전사','제 실력 하나로 길을 뚫는 타입. 독립이나 현장 리더 체질'],['음유시인','재능과 말로 사람을 움직이는 타입. 가르치고 만들고 알리는 일 체질'],['상인','사람과 돈을 굴리는 데 선수. 장사·영업·관리 체질'],['기사','조직을 지키고 신뢰로 올라가는 타입. 회사·공무·관리직 체질'],['현자','배움을 힘으로 바꾸는 타입. 연구·자격·교육·상담 체질']],
+ QST:['친구들이랑 밥 먹으며 작전 회의','새로운 걸 하나 세상에 내보내기','가계부 점검하고 부수입 씨앗 뿌리기','맡은 역할 똑 부러지게 해내기','책 한 권 읽기, 자격증 공부 시작'],
+ EI:[{c:'초록·파랑',d:'동쪽',o:'간과 담, 눈, 근육',s:'봄',a:'숲길 산책하기, 식물 키우기, 새 계획 세우기',it:'화분',k:'성장과 시작'},{c:'빨강·주황',d:'남쪽',o:'심장과 소장, 혈액순환',s:'여름',a:'햇볕 쬐기, 가볍게 몸 움직이기, 사람 만나기',it:'빨간 목도리',k:'열정과 표현'},{c:'노랑·베이지',d:'중앙',o:'위장 같은 소화기',s:'환절기',a:'제때 밥 먹기, 방 정리하기, 흙 만지기',it:'도자기 머그컵',k:'안정과 신뢰'},{c:'흰색·금색',d:'서쪽',o:'폐와 대장, 호흡기와 피부',s:'가을',a:'심호흡하기, 물건 비우기, 나만의 규칙 정하기',it:'금색 액세서리',k:'결단과 정리'},{c:'검정·남색',d:'북쪽',o:'신장과 방광, 수면',s:'겨울',a:'푹 자기, 물 자주 마시기, 혼자 생각하는 시간 갖기',it:'물병',k:'지혜와 휴식'}],
+ DM:[
+  {img:'곧게 뻗은 큰 나무',sk:'큰 나무의 방패',ng:['고집 부리다 부러질 때까지 버티기','안 굽히는 건 장점이지만, 부러지면 다 소용없단다.']},
+  {img:'바람에 휘는 풀꽃',sk:'유연한 물밑 작업',ng:['내 마음보다 남 눈치부터 보기','맞춰 주는 것도 적당히 해라. 네 속마음은 어디 갔니.']},
+  {img:'하늘에 빛나는 태양',sk:'태양 미소',ng:['힘든데 웃으면서 넘기기','해도 지는 시간이 있는 법이란다.']},
+  {img:'밤을 밝히는 등불',sk:'등불의 배려',ng:['남 챙기느라 나는 맨 뒤로 미루기','초는 너무 태우면 끝이란다.']},
+  {img:'든든한 큰 산',sk:'움직이지 않는 산',ng:['속말 안 하고 묵묵히 다 짊어지기','산도 무너질 때가 있어. 말 안 하면 아무도 몰라.']},
+  {img:'곡식을 키우는 논밭',sk:'키우는 손',ng:['아직 일어나지도 않은 일로 밤새 걱정하기','걱정으로는 밭 못 간다. 얼른 자거라.']},
+  {img:'단단한 바위와 쇠',sk:'강철의 결단',ng:['상처받고도 괜찮다고 우기기','쇠도 녹이 슨단다. 약한 소리는 창피한 게 아니야.']},
+  {img:'반짝이는 보석',sk:'보석의 안목',ng:['작은 실수를 며칠씩 곱씹기','흠집 하나로 보석 값 안 떨어진다.']},
+  {img:'넓은 바다와 큰 강',sk:'바다의 품',ng:['다 받아 주다가 마음이 넘쳐 버리기','바다도 썰물이 있잖니?']},
+  {img:'땅을 적시는 비와 이슬',sk:'단비의 공감',ng:['남의 감정까지 내 일처럼 떠안기','그건 네 짐이 아니야. 내려놓고 가거라.']}],
+ HEAL:['너는 안 부러지려고 너무 애를 쓰는구나. 큰 나무도 바람에 흔들리면서 뿌리를 더 깊이 내린단다. 흔들려도 괜찮아.','누군가에게 기대는 건 약해서가 아니야. 덩굴이 살아가는 지혜란다. 오늘은 기댈 수 있는 사람한테 네가 먼저 연락해 보거라.','흐린 날에도 해는 해란다. 웃지 못하는 날이 있어도 네 빛은 꺼지지 않아.','남 비춰 주느라 네 심지가 짧아지고 있진 않니? 오늘만큼은 너를 위해 불을 켜거라.','모두의 버팀목인 너한테도 기댈 곳이 있어야 한단다. "힘들어"라고 말한다고 산이 무너지진 않아.','걱정이 많은 건 그만큼 잘 키우고 싶어서겠지. 밭도 쉬는 계절이 있어야 다음 해에 잘 영근단다.','원석은 깎일 때 아픈 법이야. 그래도 그 시간이 보석을 만든단다. 지금 힘든 건 네가 다듬어지는 중이라서야.','작은 흠 하나로 네 값어치는 안 변해. 오늘 한 실수보다, 오늘 해낸 일 하나를 먼저 떠올려 보거라.','바다도 썰물이 있어야 다시 차오른단다. 다 끌어안지 않아도 돼. 오늘은 좀 흘려보내거라.','남의 마음만 적셔 주다가 네가 바짝 말라 버린 건 아니니? 오늘은 네 마음에 먼저 물을 주거라.'],
+ PER:['곧고 정의감 강하고, 정한 길은 끝까지 가는 아이구나. 앞장서는 대장 기질이지. 다만 무거운 짐을 혼자 지는 버릇이 있어.','유연하고 끈질기고, 어디서든 제 자리를 만들어 내는 아이란다. 남의 마음을 잘 살피는 만큼 너무 맞춰 주는 데가 있지.','밝고 겉과 속이 같아서 어디 가든 사람이 모이는구나. 근데 "늘 밝아야 돼" 하고 혼자 애쓸 때가 있지?','따뜻하고 세심하고, 아끼는 사람을 끝까지 챙기는 아이구나. 얌전해 보여도 속엔 뜨거운 게 있어.','듬직해서 다들 절로 기대 오는 아이구나. 쉽게 안 흔들리지만 속마음을 안 보여서 외로움을 혼자 삼키곤 하지.','다정하고 알뜰하고, 사람도 일도 정성껏 키우는 아이란다. 생각이 깊은 만큼 걱정도 많구나.','결단력 있고 의리 있는, 흑백이 분명한 아이구나. 위기에 강한데, 다쳐도 티를 못 내는 서툰 구석이 있어.','섬세하고 감각 좋고, 제 미학을 소중히 여기는 아이란다. 완벽을 바라는 만큼 작은 실수를 오래 담아 두지.','머리 좋고 품이 넓어서 넓은 세상으로 흘러가는 아이구나. 자유를 좋아하는데, 너무 많이 받아 주다 마음이 넘칠 때가 있어.','감수성 풍부하고 촉이 좋고, 조용히 사람을 낫게 하는 아이란다. 공감을 잘하는 만큼 남의 감정까지 빨아들여 쉽게 지치지.'],
+ MONTHN:['인월','묘월','진월','사월','오월','미월','신월','유월','술월','해월','자월','축월'],
+ LVL:['주의','보통','순조','호조'],STR:['신약','중화','신강'],TYPE:[' · 파티형',' · 밸런스형',' · 솔로 공략형'],
+ RKW:{S:'더할 나위 없음',A:'꽤 좋음',B:'그럭저럭',C:'성장 여지 가득'},
+ rank:(r,s,w)=>`운세 랭크 ${r} · ${s}점(${w})`,
+ ng:{s2:['뭐든 혼자 끌어안기','너는 버틸 수 있으니까 한계를 늘 늦게 알아차리거든.'],s0:['부탁받은 걸 다 떠맡기','네 체력은 무한이 아니야. "이번엔 못 해"도 훌륭한 대답이란다.'],b3:['돈 빌려주고 빌리기, 보증 서기','비겁이 많은 명식은 사람 때문에 돈이 나가거든. 정은 다른 걸로 베풀거라.'],w3:['기분 따라 큰 쇼핑이나 투자하기','돈 기운은 많은데 담을 그릇은 아직 자라는 중이야. 급할수록 돌아가거라.'],k3:['평가받으려고 나를 갈아 넣기','책임감이 너무 세. 회사가 네 인생까지 챙겨 주진 않는단다.'],f3:['한밤중에 생각나는 대로 글 올리기','말재주는 재능이지만, 밤에 쓴 글은 아침에 읽으면 딴판이란다.'],i3:['생각만 실컷 하고 안 움직이기','머릿속 계획은 한 발짝도 안 나가면 그냥 꿈이야.'],k0:['남이 정해 준 길을 그냥 걷기','너는 스스로 고른 길에서만 진심이 되는 아이란다.'],w0:['한탕을 노리기','네 돈은 차곡차곡 형이야. 복권보다 적금이란다.'],
+  MU:[['고집 부리면서 남 말 안 듣기','목 기운이 너무 세면 안 휘는 나무가 되거든.'],['기세로 중요한 걸 정하기','화 기운이 많으면 확 타오르는 만큼 식는 것도 빠르단다.'],['잠 못 들 만큼 생각에 빠지기','토 기운이 많으면 걱정이 쌓여 산이 된단다.'],['흑백 가리느라 사람 몰아붙이기','금 기운이 세면 말이 칼이 되기 쉽거든.'],['밤새우면서 혼자 가라앉기','수 기운이 많으면 밤에 마음이 깊이 가라앉기 쉽단다.']],
+  MI:[['새로운 일이 무서워서 틀어박히기','목 기운이 비어 있으니, 시작할 용기는 일부러 내야 해.'],['감정 꾹 눌러 참기','화 기운이 비어 있으니, 마음을 꺼내는 연습이 필요하단다.'],['생활 리듬 엉망으로 만들기','토 기운이 비어 있으니, 매일의 기본이 제일 든든한 편이야.'],['정할 일을 질질 미루기','금 기운이 비어 있으니, 마감은 네가 직접 정하거라.'],['쉬지 않고 계속 달리기','수 기운이 비어 있으니, 쉬는 것도 일이란다.']],
+  cl:['이사나 이직을 기세로 정하기','명식 안에 충이 있는 아이는, 움직일 때일수록 하룻밤 재워 두거라.'],
+  gen:[['제대로 안 자고 제대로 안 먹기','어떤 공략법보다 먼저 체력 회복이란다.'],['남이랑 나를 비교하면서 기죽기','직업이 다르면 공략 루트도 다른 법이야. 비교하면 손해란다.']]},
+ c1:{intro:()=>'자, 네 명식 다 읽었다. 좋은 얘기는 나중에 실컷 해 줄 테니, 일단 이것만 기억하거라.',nums:['하나','둘','셋'],u:'윽… 뜨끔하네',after:'허허, 그렇지? 할매가 심술부리는 게 아니야. 이것만 피하면 네 인생이 한결 편해진단다. 다음은 네 스테이터스를 보자꾸나.'},
+ c2:{intro:()=>'네 캐릭터 시트란다.',labels:['직업','속성','필살기','타입','띠','내 편 속성'],attr:(e,s,r)=>`${e} 속성(${s}·${r})`,ani:a=>`${a}띠`,note:(nm,s)=>`숫자는 명식 안 십성의 개수야. 0인 곳은 "재능이 없다"가 아니라 "장비로 채울 곳"이란다. 빨간 테두리의 「${s}」가 바로 너야.`},
+ c3:{q:'나는 결국 어떤 사람이야?',m1:(nm,s,r,img,per)=>`<p>네 일간은 <b>${s}(${r})</b>. 자연으로 치면 '${img}'에 해당한단다.</p><p>${per}</p>`,m2:(heal,nm,e,k,a)=>`<p class="big">${heal}</p><p>지금 네 편은 <b>${e}</b> 기운, ${k}의 기운이야. ${a} — 그런 작은 것부터면 된단다.</p>`},
+ car:{q:'할매, 내 직업운은?',fields:['교육·출판·디자인·복지','방송·예술·IT·마케팅','부동산·중개·인사·상담','금융·법률·기술·의료기기','무역·연구·물류·여행'],job:(J,D)=>`네 직업은 <b>${J}</b>. ${D}. 안 맞는 데서 닳느니, 잘하는 데서 승부를 보거라.`,o0:'관성이 안 보이니, 위에서 잔소리하는 환경에선 힘이 반도 안 나와. 재량 있는 자리를 고르거라.',o3:'관성이 많아서 책임이 자꾸 떨어진단다. 떠맡기 전에 "이거 진짜 내 일이야?" 하고 한 번 중얼거려 보거라.',o1:'관성이 알맞게 있으니, 조직 안에서 믿음을 쌓아 가면 차근차근 올라가는 아이야.',s:['혼자 싸우기보다 좋은 동료나 스승이랑 파티를 짜야 훨씬 세지는 아이야. 전문성이라는 무기를 갈아 두거라.','안정도 도전도 되는 균형형. 어느 쪽을 골라도 제 몫은 해낸단다.','추진력은 끝내줘. 창업이나 새 도전에서 빛나지만, 동료를 안 만들면 중간에 숨이 찬단다.'],tip:f=>`공략 포인트: <b>${f}</b> 쪽 분야가 잘 맞는단다.`},
+ wea:{q:'돈은 어때? 불어나?',w0:'재성이 겉으로 안 보이는구나. 돈을 쫓아가면 도망가는 타입이야. 실력과 신용을 쌓으면 돈이 알아서 붙는단다.',w1:'돈 기운은 많은데 담아 둘 지갑이 좀 작아. 들어온 만큼 나가니, 먼저 떼어 두는 저축으로 지갑을 키우거라.',w2:'돈 다룰 그릇은 제대로 갖췄구나. 기회가 오면 겁먹지 말고 잡거라.',w3:'금전운은 있는데, 불리기보다 지키는 쪽이 특기야. 작게 이기면서 차곡차곡 쌓거라.',f1:'식상이 재성을 돕는 모양이라, 네가 잘하는 것과 말솜씨가 그대로 돈이 된단다. 부업이나 SNS 발신도 잘 맞아.',b3:'비겁이 많아서 사람 만나는 데 돈이 잘 나가. 한턱내는 버릇은 조심하거라.',tip:(c,it)=>`행운 아이템: <b>${c} 지갑이나 ${it}</b>`},
+ lov:{q:'연애운도 봐 줘…',star:{m:'재성',f:'관성'},n0:s=>`인연을 뜻하는 ${s}이 명식에 안 보이는구나. 운명의 만남만 기다리면 안 된다. 소개나 모임처럼 사람을 통해 오는 인연이 진짜란다.`,n3:s=>`${s}이 많아서 인기 많은 시기가 여러 번 오는 아이야. 너무 고르다 길을 잃는 게 약점이지. "같이 있으면 편한 사람"으로 고르거라.`,n1:s=>`${s}이 딱 알맞아서, 들뜬 연애보다 한 사람과 천천히 깊어지는 사랑이 어울린단다.`,doh:n=>`게다가 도화(자·오·묘·유)가 ${n}개. 가만있어도 눈길을 끄는 매력이 있어.`,e1:'식상이 있으니 애정 표현은 잘하는 편이야. 그대로 전하거라.',e0:'마음은 깊은데 말로 하는 게 서툴구먼. 좋으면 좋다고 말하거라. 말 안 하면 모른단다.',tip:a=>`연애 공략법: <b>${a}</b>`},
+ mar:{q:'결혼은 어떨까?',kinds:['친구처럼 대등하고 편한 짝과 인연이 깊어. 서로 자유를 인정하면 오래간단다.','다정하고 잘 웃는 집이 될 거야. 시시한 얘기도 할 수 있는 사람을 고르거라.','현실적이고 살림을 같이 꾸릴 수 있는 짝과 든든한 가정을 꾸리는 아이란다.','책임감 있고 예의 바른 짝과 반듯한 가정을 이룬단다.','너를 아껴 주고 마음의 기둥이 되어 주는 짝과 인연이야.'],seat:(b,r,n,k)=>`배우자 자리인 일지에는 <b>${b}(${r})</b>. 십성으로는 ${n}. ${k}`,hm:'일지가 다른 기둥과 육합을 이뤘구나. 집안끼리도 사이좋게 지낼 상이야.',cl:'일지가 다른 기둥과 충이구나. 결혼하고 이사나 생활 변화가 많을지도 몰라. 서로 혼자만의 시간을 인정해 주면 괜찮단다.',calm:'배우자 자리가 조용하고 차분해. 큰 풍파 없이 천천히 걸어갈 아이란다.',tip:'할매의 결론: <b>상대를 고치려 들기보다 이해하려 하거라</b>'},
+ hea:{q:'요즘 좀 쉽게 지쳐서…',much:(e,o)=>`<b>${e}</b> 기운이 세서 ${o} 쪽이 지치기 쉬워.`,miss:(e,o)=>`<b>${e}</b> 기운이 비어 있으니 ${o} 쪽은 평소에 아끼거라.`,bal:'오행이 골고루 갖춰져서 몸의 균형은 좋은 편이야. 생활 리듬만 지키면 충분하단다.',s:['기운을 쉽게 쓰는 아이라, 잠이랑 밥이 제일 좋은 회복 아이템이란다.','몸과 마음 균형은 좋아. 스트레스는 쌓아 두지 말고 그날그날 풀거라.','무리가 되는 만큼, 어느 날 갑자기 털썩 주저앉는 타입이야. 쉬는 날을 먼저 달력에 넣어 두거라.'],tip:a=>`회복 아이템: <b>${a}</b>`},
+ yr:{q:'내년 공략법 알려 줘!',YT:['친구가 모이고 라이벌도 나타나는 해. 협력은 하되, 내 몫은 확실히 챙기거라.','하고 싶은 것, 하고 싶은 말이 넘치는 해. 새 도전엔 딱이란다.','돈이랑 현실적인 기회가 줄줄이 오는 해. 욕심내지 말고 알맹이 있는 쪽을 고르거라.','책임과 평가가 따라오는 해. 승진이나 합격 기회도 있지만 어깨에 힘 너무 주지 말거라.','배우고 한숨 돌리는 해. 자격증, 공부, 남의 도움이 잘 풀린단다.'],y1:(Y,gz,rd,n,t)=>`${Y}년은 <b>${gz}(${rd})</b>년. 겉으로 드러나는 흐름은 <b>${n}</b> — ${t}`,y2:(n,t)=>`밑에 깔린 흐름은 <b>${n}</b> — ${t}`,good:(nm,e)=>`게다가 이 해엔 네 편인 <b>${e}</b> 기운이 들어온다. 순풍이야, 밀어붙이거라!`,neu:(nm,e,a)=>`이 해 기운은 네 편인 ${e} 기운과는 다른 종류야. ${a} 같은 걸 일부러 챙겨서 균형을 맞추거라.`,cd:'올해 지지와 일지가 충이야. 집이나 인간관계가 흔들리기 쉬우니 큰 결정은 하룻밤 재워 두거라.',cmo:'올해 지지와 월지가 충이야. 일이나 가족 쪽 페이스가 흔들리기 쉬워.',hm:'올해 지지와 일지가 육합이야. 반가운 인연이나 소식이 찾아오기 쉽단다.',opts:['올해','내년','내후년'],intro:'달마다 퀘스트도 줄게. 달은 절입일부터 바뀐단다. 평가는 어디까지나 참고용이야.',qm:n=>`${n}의 달`,clashQ:'큰 결정은 다음 달로 미루기'},
+ gu:{q:'신경 쓰이는 사람이랑 궁합도 봐 줘!',intro:'오호, 누구냐? 연인이든 친구든 일 동료든, 파티를 짜면 어떻게 될지 봐 주마. 생년월일 대 보거라.',lDate:'상대 생년월일',lTime:'태어난 시간(선택)',btn:'파티 짜 보기',err:'상대 생년월일을 넣거라.',head:(p,J,s,r)=>`상대의 명식은 <b>${p}</b>. 직업은 <b>${J}</b>, 일간은 ${s}(${r}).`,rows:['성격 궁합','생활 궁합','띠 궁합','서로 채워 주는 기운'],pt:'점',
+  gan:'두 사람 일간이 <b>천간합</b>이구나. 만나자마자 끌리는 자석 같은 조합이야.',r0:'같은 속성끼리. 말은 잘 통하는데, 고집 싸움이 되면 먼저 굽히는 쪽이 이기는 거란다.',r4:(nm,eb,ea)=>`상대의 ${eb} 기운이 너의 ${ea} 기운을 회복시켜 준단다. 같이 있으면 체력이 차오르는 상대야.`,r1:(nm,ea,eb)=>`너의 ${ea} 기운이 상대의 ${eb} 기운을 키워 주는 관계. 아낄수록 상대가 강해진단다.`,r2:(nm,ea,eb)=>`너의 ${ea} 기운이 상대의 ${eb} 기운을 누르는 관계. 너무 끌고 가지 말고 상대 페이스도 보거라.`,r3:(nm,eb,ea)=>`상대의 ${eb} 기운이 너의 ${ea} 기운을 누르는 관계. 서운한 건 쌓지 말고 그날그날 말하거라.`,
+  dh:'배우자 자리끼리 <b>육합</b>. 생활 리듬이 맞아서 같이 있을수록 편해진단다.',dc:'배우자 자리끼리 <b>충</b>. 사는 방식은 달라도, 다르니까 안 질린다고도 할 수 있지. 규칙은 미리 정해 두거라.',dt:'배우자 자리끼리 <b>삼합</b> 친구. 같은 목표를 향하면 강해진단다.',dn:'큰 충돌도 강한 끌림도 없어. 키운 만큼 깊어지는 정직한 관계란다.',
+  yh:(a,b)=>`${a}띠와 ${b}띠는 육합. 집안끼리도 잘 어울린단다.`,yt:(a,b)=>`${a}띠와 ${b}띠는 삼합. 같이 뭘 시작하면 시너지가 나.`,yc:(a,b)=>`${a}띠와 ${b}띠는 충. 가치관이 엇갈릴 때도 있어. 대화 횟수로 메우거라.`,ys:a=>`같은 ${a}띠. 시대 감각을 나눌 수 있겠구나.`,yn:(a,b)=>`${a}띠와 ${b}띠는 무난한 사이. 띠보다 두 사람의 노력이란다.`,
+  cb:(nm,e)=>`상대가 너한테 모자란 ${e} 기운을 가져다준단다.`,ca:(nm,e)=>`네가 상대한테 모자란 ${e} 기운을 채워 줄 수 있어.`,cn:'오행으로 크게 채워 주는 사이는 아니지만, 서로의 균형을 살짝 지켜 주는 관계란다.',words:['최강 파티','손발이 척척 맞는 콤비','키울수록 강해지는 콤비','수련할 맛 나는 콤비'],end1:'궁합이 좋을수록 익숙해져서 "고마워"가 줄어드는 법이야. 소리 내서 말하거라.',end0:'점수는 출발점이지 결승점이 아니야. 다른 점을 알고 있는 것만으로도 벌써 반은 공략한 거란다.',lock:'두 사람 싸움 패턴이나 상대 사용설명서까지 알고 싶으면 완전판을 열어 보거라.'},
+ pr:{plans:{report:['완전 공략 리포트',['12달마다 일·연애·돈 작전','매달 "승부일"과 "주의일" 날짜','올해·내년·내후년 3년 치']],aisho:['파티 궁합 완전판',['두 사람 싸움 패턴과 화해 요령','상대 사용설명서','둘이 움직이면 좋은 달·조심할 달']],soudan:['1:1 온라인 감정',['명식을 보면서 감정사와 직접 대화','일·연애·인간관계 뭐든 상담','감정 요약 포함']]},
+  price:{report:'980엔',aisho:'780엔',soudan:'첫 상담 2,000엔~'},menu:{first:'첫 상담 한정 30분 2,000엔 예약',m30:'30분 3,000엔 예약',m60:'넉넉히 60분 5,500엔 예약'},buy:'구매 페이지로',book:'예약 페이지로',soon:'준비 중',own:'열려 있어요',read:'읽기',more:'자세히 보기',
+  msg:{empty:'합언어를 넣거라.',nocrypto:'이 브라우저에선 합언어를 확인할 수 없었어.',bad:'그런 합언어는 없는데. 다시 확인해 보거라.',ok:n=>`「${n}」 열렸다!`},
+  rIntro:Y=>`<b>${Y}년 완전 공략 리포트</b>란다. 매달 작전이랑 승부일·주의일 날짜까지 적어 뒀어.`,rLock:'더 자세히 알고 싶은 아이한텐, 매달 작전이랑 "승부일" "주의일" 날짜까지 적은 완전판도 있단다.',work:'일',love:'연애',money:'돈',good:'승부일',bad:'주의일',badNote:'(중요한 약속이나 계약은 미루면 안심)',none:'특별히 없음',fake:['2/4〜3/5　인월','호조','여기에 매달 작전이 들어가','여기에 연애 작전이 들어가'],
+  WK:['동료와 손잡으면 일이 풀리는 달. 공 나누는 법은 미리 정해 두거라.','기획이나 아이디어를 내면 인정받는 달. 가만있으면 아까워.','숫자로 결과가 잘 나는 달. 견적이나 협상은 세게 나가도 돼.','책임 있는 역할이 돌아오는 달. 못 거절하겠으면 도우미를 확보하거라.','공부와 준비에 좋은 달. 자격증 신청이나 정보 모으기를 하거라.'],
+  LV:['친구 소개나 모임에 인연이 있어.','먼저 청하면 좋은 달. 마음은 말로 하거라.','만남의 자리나 데이트에 나가면 움직임이 있는 달.','진지한 얘기를 하려면 이번 달. 매듭이 지어진단다.','혼자만의 시간으로 마음을 다듬는 달. 서두를 것 없어.'],
+  MN:['사람 만나는 지출이 늘어나는 달. 예산을 정해 두거라.','좋아하는 일이 용돈이 되는 달. 발신이나 부업 씨앗을 뿌리거라.','뜻밖의 수입이나 돈 얘기가 들어오는 달. 쓸 곳은 하룻밤 생각하거라.','고정비 점검에 좋은 달. 계약은 꼼꼼히 확인하거라.','나한테 하는 투자는 OK. 배움에 쓴 돈은 돌아온단다.'],
+  aTitle:'<b>파티 궁합 완전판</b>이란다.',secs:['싸움 패턴','화해 요령','상대 사용설명서',Y=>`두 사람의 ${Y}년`,'오래가는 비결'],
+  fgan:'너무 붙어 있다가 상대 자유를 묶기 쉬워. 불씨는 "왜 연락 안 해?" 같은 거란다.',fight:['닮은꼴이라 고집 싸움이 길어져. 먼저 사과하는 쪽이 이긴다고 생각하거라.','네가 너무 챙기다가 정신 차려 보면 녹초가 돼. 바라는 건 말로 부탁하거라.','네가 옳은 말로 밀어붙이고 상대는 입을 닫는 패턴. 말로 이겨도 관계는 진단다.','상대 페이스에 너무 맞추다가 불만이 쌓여 터지는 패턴. 조금씩 꺼내거라.','너무 기대다가 상대만 지치는 패턴. 가끔은 거꾸로 챙겨 주거라.'],
+  make:['앞으로 계획을 같이 세우면 기분이 풀리는 사람이야.','솔직하게 "미안" 하고 웃게 해 주는 게 최고야.','따뜻한 밥 한 끼 같이 먹으면 웬만한 건 물에 흘러간단다.','앞뒤 맞게 설명하면 쏙 납득하는 사람이야.','조금 시간을 두고 조용한 곳에서 얘기하면 좋아.'],
+  manual:(s,r,img,per,ng)=>`상대는 ${s}(${r}), '${img}' 같은 사람. ${per}<br>이 사람이 하기 쉬운 것: <b>${ng}</b>. 그럴 땐 탓하지 말고 살며시 말려 주거라.`,
+  tog:(gd,cz)=>`같이 움직이면 좋은 달: <b>${gd||'딱히 눈에 띄는 달은 없어. 평소 쌓아 가는 게 승부란다'}</b><br>싸움 조심할 달: ${cz||'특별히 없음'}`,
+  long:['닮은 점은 아끼면서, 각자 취미를 하나씩 가지면 오래간단다.','서로 모자란 기운을 채워 주는 두 사람. 혼자 끌어안지 말고 잘하는 쪽에 맡기거라.']},
+ w:{listen:'발음 듣기',jp:'일본어: ',mine:(s,sj,a,aj)=>`<p style="margin:0"><b>네 명식을 일본어로 말하면?</b></p><p style="margin:6px 0 0">일간 「${s}」는 일본어로 <b lang="ja">${sj}</b>, 띠는 <b lang="ja">${aj}</b>란다. 일본에서 「何年（なにどし）ですか？」 하고 물으면 이렇게 대답하거라.</p>`,mean:'뜻',ex:'예문'},
+ copy:{title:'미미 할매의 인생 공략집',mei:'명식: ',job:(J,e,sk)=>`직업: ${J} / ${e} 속성 / 필살기: ${sk}`,ng:'절대 금지 3조: ',cats:['직업운','연애운','재물운','결혼운','건강운'],line:(c,r,s)=>`${c}: 랭크 ${r}(${s}점)`,done:'복사했어요.',fail:'복사하지 못했어요.'}
+}};
+
+const ST='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥';
+const SE=[0,0,1,1,2,2,3,3,4,4],BE=[4,2,0,0,2,1,1,2,3,3,2,4],BH=[9,5,0,1,4,2,3,5,6,7,4,8];
+let LANG='ja',x=TX.ja;
+const mod=(a,n)=>((a%n)+n)%n,rad=d=>d*Math.PI/180;
+function sunLon(jd){
+ const T=(jd-2451545)/36525,L0=280.46646+36000.76983*T+0.0003032*T*T,M=rad(357.52911+35999.05029*T-0.0001537*T*T);
+ const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+ return mod(L0+C-0.00569-0.00478*Math.sin(rad(125.04-1934.136*T)),360);
+}
+const lonAt=ms=>sunLon(ms/864e5+2440587.5);
+function calc(o){
+ const [y,m,d]=o.date.split('-').map(Number);
+ const known=!!o.time&&!o.unk;
+ const [hh,mi]=known?o.time.split(':').map(Number):[12,0];
+ const base=Date.UTC(y,m-1,d,hh,mi);
+ const mIdx=Math.floor(mod(lonAt(base-9*36e5)-315,360)/30);
+ const Y=(m<=2&&mIdx>=10)?y-1:y;
+ const ys=mod(Y-4,10),yb=mod(Y-4,12),ms=mod((ys%5)*2+2+mIdx,10),mb=(mIdx+2)%12;
+ const adj=base+(known?(+o.fix||0)*6e4:0)+36e5;
+ const jdn=Math.floor(adj/864e5)+2440588,ds=mod(jdn+9,10),db=mod(jdn+1,12);
+ let h=null;
+ if(known){const t=new Date(adj),hb=Math.floor((t.getUTCHours()*60+t.getUTCMinutes())/120)%12;h=[mod((ds%5)*2+hb,10),hb];}
+ return {y:[ys,yb],m:[ms,mb],d:[ds,db],h,sex:o.sex,known,Y};
+}
+function tg(dm,s){const r=mod(SE[s]-SE[dm],5);return {g:r,n:x.TGN[r][dm%2===s%2?0:1]};}
+function analyze(p){
+ const dm=p.d[0],cnt=[0,0,0,0,0],g=[0,0,0,0,0],ps=[p.y,p.m,p.d,p.h].filter(Boolean);
+ let sup=0,tot=0;
+ ps.forEach(q=>{cnt[SE[q[0]]]++;cnt[BE[q[1]]]++;
+  const it=[];if(q!==p.d)it.push([q[0],1]);it.push([BH[q[1]],q===p.m?2:1]);
+  it.forEach(([s,w])=>{const t=mod(SE[s]-SE[dm],5);g[t]++;tot+=w;if(t===0||t===4)sup+=w;});});
+ const ratio=(sup+1)/(tot+1),str=ratio>=0.55?2:ratio<=0.38?0:1,de=SE[dm];
+ const best=(str===2?[1,2,3]:str===0?[4,0]:[1,2,4]).map(r=>mod(de+r,5)).sort((a,b)=>cnt[a]-cnt[b])[0];
+ const bad=str===2?[de,mod(de+4,5)]:str===0?[mod(de+3,5),mod(de+2,5)]:[];
+ return {dm,de,cnt,g,str,best,bad,brs:ps.map(q=>q[1]),miss:[0,1,2,3,4].filter(i=>!cnt[i]),much:[0,1,2,3,4].filter(i=>cnt[i]>=4)};
+}
+const clash=(a,b)=>mod(a-b,12)===6,harm=(a,b)=>mod(a+b,12)===1,tri=(a,b)=>a!==b&&a%4===b%4;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)));
+const rk=v=>v>=88?'S':v>=76?'A':v>=64?'B':'C';
+const top=a=>a.g.indexOf(Math.max(...a.g));
+const els=l=>l.map(i=>x.EL[i]).join(x.sep);
+
+function ngList(a,P){
+ const L=[],g=a.g,n=x.ng;
+ if(a.str===2)L.push(n.s2);if(a.str===0)L.push(n.s0);
+ if(g[0]>=3)L.push(n.b3);if(g[2]>=3&&a.str===0)L.push(n.w3);if(g[3]>=3)L.push(n.k3);if(g[1]>=3)L.push(n.f3);if(g[4]>=3)L.push(n.i3);if(g[3]===0)L.push(n.k0);if(g[2]===0)L.push(n.w0);
+ a.much.forEach(i=>L.push(n.MU[i]));a.miss.forEach(i=>L.push(n.MI[i]));
+ const ot=[P.y[1],P.m[1],P.h?P.h[1]:null].filter(v=>v!==null);
+ if(ot.some(b=>clash(P.d[1],b)))L.push(n.cl);
+ L.push(x.DM[a.dm].ng,...n.gen);
+ const seen=new Set();return L.filter(v=>!seen.has(v[0])&&seen.add(v[0])).slice(0,3);
+}
+function career(a){
+ const {g,str,de}=a,t=top(a),c=x.car;
+ return {q:c.q,s:clamp(58+7*Math.min(g[3],2)+5*Math.min(g[1],2)+4*Math.min(g[4],2)+(str===1?6:0)-(g[3]>=4?10:0),45,95),p:[c.job(x.JOB[t][0],x.JOB[t][1]),g[3]===0?c.o0:g[3]>=3?c.o3:c.o1,c.s[str]],t:c.tip(c.fields[de])};
+}
+function wealth(a){
+ const {g,str}=a,c=x.wea,p=[g[2]===0?c.w0:str===0&&g[2]>=3?c.w1:str>=1?c.w2:c.w3];
+ if(g[1]>0)p.push(c.f1);if(g[0]>=3)p.push(c.b3);
+ return {q:c.q,s:clamp(56+8*Math.min(g[2],2)+(g[1]>0?8:0)+(str>=1&&g[2]>0?8:0)-(str===0&&g[2]>=3?8:0)-(g[0]>=3?6:0),45,95),p,t:c.tip(x.EI[a.best].c,x.EI[a.best].it)};
+}
+function love(a,sex){
+ const c=x.lov,n=a.g[sex==='m'?2:3],star=c.star[sex],doh=a.brs.filter(b=>b%3===0).length;
+ const p=[n===0?c.n0(star):n>=3?c.n3(star):c.n1(star)];
+ if(doh)p.push(c.doh(doh));p.push(a.g[1]>0?c.e1:c.e0);
+ return {q:c.q,s:clamp(56+(n>=1&&n<=2?15:n>=3?8:0)+Math.min(doh*6,12)+(a.g[1]>0?5:0),45,95),p,t:c.tip(x.EI[a.best].a)};
+}
+function marriage(a,P,sex){
+ const c=x.mar,db=P.d[1],t=tg(P.d[0],BH[db]),ot=[P.y[1],P.m[1],P.h?P.h[1]:null].filter(v=>v!==null);
+ const cl=ot.some(b=>clash(db,b)),hm=ot.some(b=>harm(db,b)),n=a.g[sex==='m'?2:3];
+ const p=[c.seat(BR[db],x.BRY[db],t.n,c.kinds[t.g])];
+ if(hm)p.push(c.hm);if(cl)p.push(c.cl);if(!hm&&!cl)p.push(c.calm);
+ return {q:c.q,s:clamp(60+(hm?10:0)-(cl?10:0)+(n>=1&&n<=2?10:0)+([2,3,4].includes(t.g)?5:0),45,95),p,t:c.tip};
+}
+function health(a){
+ const c=x.hea,p=[],org=l=>l.map(i=>x.EI[i].o).join(x.cm);
+ if(a.much.length)p.push(c.much(els(a.much),org(a.much)));
+ if(a.miss.length)p.push(c.miss(els(a.miss),org(a.miss)));
+ if(!a.much.length&&!a.miss.length)p.push(c.bal);
+ p.push(c.s[a.str]);
+ return {q:c.q,s:clamp(86-8*a.miss.length-6*a.much.length,45,95),p,t:c.tip(x.EI[a.best].a)};
+}
+function rate(a,P,s,b){
+ let v=0;
+ if(SE[s]===a.best)v+=2;if(BE[b]===a.best)v+=1.5;
+ if(a.bad.includes(SE[s]))v-=1;if(a.bad.includes(BE[b]))v-=.5;
+ if(clash(b,P.d[1]))v-=2;if(clash(b,P.m[1]))v-=1;
+ if(harm(b,P.d[1]))v+=1.5;if(tri(b,P.d[1]))v+=.5;
+ const w=v>=2?4:v>=.5?3:v>=-1?2:1;
+ return {v,w};
+}
+function termMs(Y,L){
+ let t=Date.UTC(Y,1,1)-9*36e5;
+ for(let d=0;d<380;d++){const a=lonAt(t),b=lonAt(t+864e5);
+  if(mod(L-a,360)<mod(b-a,360)){let lo=t,hi=t+864e5;for(let i=0;i<20;i++){const mid=(lo+hi)/2;if(mod(L-a,360)<mod(lonAt(mid)-a,360))hi=mid;else lo=mid;}return hi;}
+  t+=864e5;}
+ return t;
+}
+const tmc={},tm=(Y,L)=>tmc[Y+'/'+L]??(tmc[Y+'/'+L]=termMs(Y,L));
+const jst=ms=>{const t=new Date(ms+9*36e5);return [t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()];};
+const months=Y=>[...Array(12)].map((_,k)=>{const [,m,d]=jst(tm(Y,mod(315+30*k,360)));return `${m+1}/${d}`;});
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let O,P,A,B=null,ch=0,YR=2027;const seen=new Set();
+const nm=()=>LANG==='ja'&&O.name?esc(O.name):x.you;
+const M=h=>`<div class="msg"><svg aria-hidden="true"><use href="#mimi"/></svg><div class="b"><div class="nm">${x.mimi}</div>${h}</div></div>`;
+const U=h=>`<div class="me"><div class="b">${h}</div></div>`;
+const HD=(n,t)=>`<div class="chap"><small>${x.chap(n)}</small><h3>${t}</h3></div>`;
+const rank=s=>{const r=rk(s);return `<div class="rank"><b class="r">${r}</b><span class="lb">${x.rank(r,s,x.RKW[r])}</span><div class="tr"><i style="width:${s}%"></i></div></div>`;};
+const gz=(s,b)=>ST[s]+BR[b],rd=(s,b)=>x.STY[s]+x.sep+x.BRY[b];
+
+function boardHTML(p){
+ return '<div class="board">'+[p.h,p.d,p.m,p.y].map((q,i)=>{
+  const l=x.board[i];
+  if(!q)return `<div class="col"><span class="lab">${l}</span><div class="cell"><span class="g" style="color:var(--line)">?</span><span class="k">${x.unkn}</span></div><div class="cell"><span class="g" style="color:var(--line)">?</span><span class="k">&nbsp;</span></div></div>`;
+  const [s,b]=q;
+  return `<div class="col"><span class="lab">${l}</span><div class="cell${i===1?' self':''}"><span class="g" style="color:var(--e${SE[s]})">${ST[s]}</span><span class="k">${x.STY[s]}</span><span class="tg">${i===1?x.self:tg(p.d[0],s).n}</span></div><div class="cell"><span class="g" style="color:var(--e${BE[b]})">${BR[b]}</span><span class="k">${x.BRY[b]}</span><span class="tg">${tg(p.d[0],BH[b]).n}</span></div></div>`;}).join('')+'</div>';
+}
+const luck=f=>()=>{const r=f();return U(r.q)+M(rank(r.s)+r.p.map(v=>`<p>${v}</p>`).join('')+`<p class="tip">${r.t}</p>`);};
+const CH=[
+ ()=>{const L=ngList(A,P),c=x.c1;
+  return M(`<p>${c.intro(nm())}</p><div class="ng">${L.map((v,i)=>`<div><span class="x">${c.nums[i]}</span><p style="margin:0"><b>${v[0]}</b><span>${v[1]}</span></p></div>`).join('')}</div>`)+U(c.u)+M(`<p>${c.after}</p>`);},
+ ()=>{const t=top(A),mx=Math.max(...A.g,1),c=x.c2;
+  const vals=[x.JOB[t][0],c.attr(x.EL[A.de],ST[A.dm],x.STY[A.dm]),x.DM[A.dm].sk,x.STR[A.str]+x.TYPE[A.str],c.ani(x.ANI[P.y[1]]),x.EL[A.best]];
+  return M(`<p>${c.intro(nm())}</p><div class="sheet">${c.labels.map((l,i)=>`<div><div class="l">${l}</div><div class="v">${vals[i]}</div></div>`).join('')}</div><div class="stats">${A.g.map((n,i)=>`<div class="stat"><span>${x.STAT[i]}</span><div class="tr"><i style="width:${Math.max(n/mx*100,4)}%;background:var(--e${mod(A.de+i,5)})"></i></div><b>${n}</b></div>`).join('')}</div>${boardHTML(P)}<p>${c.note(nm(),ST[A.dm])}</p>`);},
+ ()=>{const c=x.c3,e=x.EI[A.best];return U(c.q)+M(c.m1(nm(),ST[A.dm],x.STY[A.dm],x.DM[A.dm].img,x.PER[A.dm]))+M(c.m2(x.HEAL[A.dm],nm(),x.EL[A.best],e.k,e.a));},
+ luck(()=>career(A)),luck(()=>love(A,P.sex)),luck(()=>wealth(A)),luck(()=>marriage(A,P,P.sex)),luck(()=>health(A)),
+ ()=>{
+  const c=x.yr,ys=mod(YR-4,10),yb=mod(YR-4,12),s=tg(P.d[0],ys),b=tg(P.d[0],BH[yb]),r=rate(A,P,ys,yb),ms=months(YR);
+  const p=[c.y1(YR,gz(ys,yb),rd(ys,yb),s.n,c.YT[s.g]),c.y2(b.n,c.YT[b.g])];
+  p.push(SE[ys]===A.best||BE[yb]===A.best?c.good(nm(),x.EL[A.best]):c.neu(nm(),x.EL[A.best],x.EI[A.best].a));
+  if(clash(yb,P.d[1]))p.push(c.cd);if(clash(yb,P.m[1]))p.push(c.cmo);if(harm(yb,P.d[1]))p.push(c.hm);
+  const opts=[2026,2027,2028].map((y,i)=>`<button type="button" class="yb" data-y="${y}" aria-pressed="${y===YR}">${c.opts[i]} ${y}(${gz(mod(y-4,10),mod(y-4,12))})</button>`).join('');
+  const rows=x.MONTHN.map((n,k)=>{const s2=mod((ys%5)*2+2+k,10),b2=(k+2)%12,rr=rate(A,P,s2,b2),t2=tg(P.d[0],s2);
+   return `<div class="mo"><span class="d">${ms[k]}〜<small>${gz(s2,b2)}</small></span><span class="q">${clash(b2,P.d[1])?c.clashQ:x.QST[t2.g]}<small>${c.qm(t2.n)}</small></span><span class="lv lv${rr.w}">${x.LVL[rr.w-1]}</span></div>`;}).join('');
+  return U(c.q)+M(`<div class="yrs">${opts}</div>${rank(clamp(66+r.v*8,40,95))}${p.map(v=>`<p>${v}</p>`).join('')}`)+M(`<p>${c.intro}</p><div class="months">${rows}</div>`)+(PAID.has('report')?M(`<p>${x.pr.rIntro(YR)}</p>${reportHTML()}`):M(`<p>${x.pr.rLock}</p>${lockHTML('report')}`));},
+ ()=>{
+  const c=x.gu,f=`<form class="gform" id="fb" novalidate><div class="row"><div class="f"><label class="t" for="b-date">${c.lDate}</label><input type="date" id="b-date" min="1900-01-01" max="2100-12-31" value="${B?esc(B.date):''}"></div><div class="f"><label class="t" for="b-time">${c.lTime}</label><input type="time" id="b-time" value="${B?esc(B.time):''}"></div></div><div class="chips"><label class="chip"><input type="radio" name="b-sex" id="b-m" value="m"${!B||B.sex==='m'?' checked':''}>${x.s.sexM}</label><label class="chip"><input type="radio" name="b-sex" id="b-f" value="f"${B&&B.sex==='f'?' checked':''}>${x.s.sexF}</label></div><button class="btn" type="submit">${c.btn}</button><p class="nm" id="bErr" style="margin:0"></p></form>`;
+  return U(c.q)+M(`<p>${c.intro}</p>${f}`)+(B?gung():'');}
+];
+function gung(){
+ const c=x.gu,q=calc({...B,unk:!B.time,fix:O.fix}),b=analyze(q),a=A;let s=60;const rows=[];
+ const ea=x.EL[SE[P.d[0]]],eb=x.EL[SE[q.d[0]]],r=mod(SE[q.d[0]]-SE[P.d[0]],5),ebi=SE[q.d[0]];
+ if(Math.abs(P.d[0]-q.d[0])===5){s+=15;rows.push(['+15',c.gan]);}
+ else if(r===0){s+=5;rows.push(['+5',c.r0]);}
+ else if(r===4){s+=8;rows.push(['+8',c.r4(nm(),eb,ea)]);}
+ else if(r===1){s+=8;rows.push(['+8',c.r1(nm(),ea,eb)]);}
+ else if(r===2){s-=3;rows.push(['−3',c.r2(nm(),ea,eb)]);}
+ else {s-=3;rows.push(['−3',c.r3(nm(),eb,ea)]);}
+ const da=P.d[1],dq=q.d[1];
+ if(harm(da,dq)){s+=10;rows.push(['+10',c.dh]);}else if(clash(da,dq)){s-=10;rows.push(['−10',c.dc]);}else if(tri(da,dq)){s+=6;rows.push(['+6',c.dt]);}else rows.push(['±0',c.dn]);
+ const ya=P.y[1],yq=q.y[1],na=x.ANI[ya],nb=x.ANI[yq];
+ if(harm(ya,yq)){s+=6;rows.push(['+6',c.yh(na,nb)]);}else if(tri(ya,yq)){s+=5;rows.push(['+5',c.yt(na,nb)]);}else if(clash(ya,yq)){s-=6;rows.push(['−6',c.yc(na,nb)]);}else rows.push(['±0',ya===yq?c.ys(na):c.yn(na,nb)]);
+ const gB=a.miss.filter(i=>b.cnt[i]>=2),gA=b.miss.filter(i=>a.cnt[i]>=2),cp=Math.min((gA.length+gB.length)*4,12);s+=cp;
+ rows.push([cp?'+'+cp:'±0',((gB.length?c.cb(nm(),els(gB)):'')+(gA.length?c.ca(nm(),els(gA)):''))||c.cn]);
+ s=clamp(s,40,98);
+ const w=c.words[s>=88?0:s>=76?1:s>=64?2:3];
+ const pil=[q.h,q.d,q.m,q.y].map(v=>v?gz(v[0],v[1]):'??').join(' ');
+ return M(`<p>${c.head(pil,x.JOB[top(b)][0],ST[q.d[0]],x.STY[q.d[0]])}</p><div class="gscore">${s}${c.pt}</div><p><b>${w}</b></p>${rows.map(([pt,t],i)=>`<div class="gi"><b>${c.rows[i]}<span class="pt">${pt}</span></b><div>${t}</div></div>`).join('')}<p class="tip">${s>=76?c.end1:c.end0}</p>`)+(PAID.has('aisho')?M(aishoHTML(q,b,r,ebi,cp>0)):M(`<p>${c.lock}</p>${lockHTML('aisho')}`));
+}
+
+const CFG={
+ // 購入ページ・予約ページのURL（note、BASE、ココナラなど）。空のあいだは「準備中」と表示されます。
+ shop:{report:'https://kculture23.stores.jp/items/6b23cc46f34ecf5f286c83d8',aisho:'https://kculture23.stores.jp/items/6b23cc6f17bcaeb5ff3f5dba',soudan:'https://kculture23.stores.jp/reserve/kculture23/2568859'},
+ soudanMenu:[['first','https://kculture23.stores.jp/reserve/kculture23/2568859'],['m30','https://kculture23.stores.jp/reserve/kculture23/1902265'],['m60','https://kculture23.stores.jp/reserve/kculture23/3573223']],
+ hash:{report:'b557f94c34583b1f51d977135b0813cbe90199dae3fb960e19405b070c3e51c2',aisho:'4d0494a5ef3d1ad3995b1e86c41f97649c26c4befb93d308d7bd4e4c701c2bd2'}
+};
+const PK=[['report',8,'buy'],['aisho',9,'buy'],['soudan',null,'book']];
+let PAID=new Set();
+try{PAID=new Set(JSON.parse(localStorage.getItem('mimi-paid'))||[]);}catch(_){}
+function reportHTML(){
+ const ys=mod(YR-4,10),pr=x.pr;
+ return '<div class="pm">'+x.MONTHN.map((n,k)=>{
+  const s2=mod((ys%5)*2+2+k,10),b2=(k+2)%12,rr=rate(A,P,s2,b2),g=tg(P.d[0],s2).g;
+  const st=tm(YR,mod(315+30*k,360)),en=k<11?tm(YR,mod(315+30*(k+1),360)):tm(YR+1,315);
+  const [y,m,d]=jst(st),[ey,em,ed]=jst(en),days=[];
+  for(let t=Date.UTC(y,m,d);t<Date.UTC(ey,em,ed);t+=864e5){
+   const j=Math.floor(t/864e5)+2440588,ds=mod(j+9,10),db=mod(j+1,12),dt=new Date(t),c=clash(db,P.d[1]);
+   const v=(SE[ds]===A.best?2:0)+(BE[db]===A.best?1:0)+(harm(db,P.d[1])?2:0)+(tri(db,P.d[1])?.5:0)-(A.bad.includes(SE[ds])?1:0)-(c?3:0);
+   days.push({l:`${dt.getUTCMonth()+1}/${dt.getUTCDate()}`,v,c,t});}
+  const good=days.filter(q=>!q.c).sort((p,q)=>q.v-p.v||p.t-q.t).slice(0,3).sort((p,q)=>p.t-q.t).map(q=>q.l);
+  const bad=days.filter(q=>q.c).slice(0,3).map(q=>q.l);
+  return `<div class="pmc"><h4><span>${days[0]?.l||''}〜${days.at(-1)?.l||''}　${n}(${gz(s2,b2)})</span><span class="lv lv${rr.w}" style="padding:0 10px;border-radius:8px">${x.LVL[rr.w-1]}</span></h4><p><b>${pr.work}</b>　${pr.WK[g]}</p><p><b>${pr.love}</b>　${pr.LV[g]}</p><p><b>${pr.money}</b>　${pr.MN[g]}</p><p class="dd">${pr.good}: ${good.join('・')}</p><p class="cd">${pr.bad}: ${bad.length?bad.join('・')+' '+pr.badNote:pr.none}</p></div>`;}).join('')+'</div>';
+}
+function aishoHTML(q,b,r,ebi,comp){
+ const pr=x.pr,ys=mod(YR-4,10),gd=[],cz=[],ms=months(YR);
+ x.MONTHN.forEach((n,k)=>{const s2=mod((ys%5)*2+2+k,10),b2=(k+2)%12;
+  if(rate(A,P,s2,b2).w>=3&&rate(b,q,s2,b2).w>=3)gd.push(`${ms[k]}〜`);if(clash(b2,P.d[1])||clash(b2,q.d[1]))cz.push(`${ms[k]}〜`);});
+ const sec=(t,h)=>`<div class="gi"><b>${t}</b><div>${h}</div></div>`,qd=q.d[0];
+ return `<p>${pr.aTitle}</p>`+sec(pr.secs[0],Math.abs(P.d[0]-qd)===5?pr.fgan:pr.fight[r])+sec(pr.secs[1],pr.make[ebi])+sec(pr.secs[2],pr.manual(ST[qd],x.STY[qd],x.DM[qd].img,x.PER[qd],x.DM[qd].ng[0]))+sec(pr.secs[3](YR),pr.tog(gd.join(x.cm),cz.join(x.cm)))+sec(pr.secs[4],pr.long[comp?1:0]);
+}
+function lockHTML(k){
+ const f=x.pr.fake,card=`<div class="pmc"><h4><span>${f[0]}</span><span>${f[1]}</span></h4><p>${x.pr.work}　${f[2]}</p><p>${x.pr.love}　${f[3]}</p><p class="dd">${x.pr.good}: 2/9・2/17・2/28</p></div>`;
+ return `<div class="lock"><div class="blur pm" aria-hidden="true">${card+card+card}</div><div class="cta"><b>${x.pr.plans[k][0]}</b><span>${x.pr.price[k]}</span><button type="button" class="btn gopm">${x.pr.more}</button></div></div>`;
+}
+function renderPlans(){
+ const pr=x.pr;
+ $('plans').innerHTML=PK.map(([k,c,go])=>{
+  const own=PAID.has(k),u=CFG.shop[k];
+  const act=own?`<p class="own">${pr.own}</p><button type="button" class="btn" data-ch="${c}">${pr.read}</button>`:(k==='soudan'&&u)?`<div class="menus">${CFG.soudanMenu.map(([m,l],i)=>`<a class="btn${i?' sub':''}" href="${esc(l)}" target="_blank" rel="noopener">${pr.menu[m]}</a>`).join('')}</div>`:u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${pr[go]}</a>`:`<span class="btn" aria-disabled="true">${pr.soon}</span>`;
+  return `<article class="plan"><h3>${pr.plans[k][0]}</h3><div class="pr">${pr.price[k]}</div><ul>${pr.plans[k][1].map(v=>`<li>${v}</li>`).join('')}</ul>${act}</article>`;}).join('');
+}
+async function sha(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(h)].map(v=>v.toString(16).padStart(2,'0')).join('');}
+
+
+const STKK=['カプ','ウル','ピョン','チョン','ム','キ','キョン','シン','イム','ケ'],ELKK=['モク','ファ','ト','クム','ス'];
+const ANKK=['チュィッティ','ソッティ','ホランイッティ','トッキッティ','ヨンッティ','ペムッティ','マルッティ','ヤンッティ','ウォンスンイッティ','タクッティ','ケッティ','テジッティ'];
+const WORDS=[
+ ['사주','四柱','サジュ','四柱推命（しちゅうすいめい）','生まれた年・月・日・時の四つの柱。転じて「四柱推命」そのものを指す。','태어난 연·월·일·시의 네 기둥. 사주 풀이 자체를 가리키기도 해요.','사주 보러 갈래?','四柱推命、見てもらいに行かない？'],
+ ['팔자','八字','パルチャ','運命（うんめい）','四つの柱の八文字。韓国では「運命・人生」の意味で日常的に使う。','네 기둥의 여덟 글자. 일상에서는 "운명·타고난 삶"이라는 뜻으로 써요.','팔자 좋네!','いいご身分だね！（恵まれてるね）'],
+ ['궁합','宮合','クンハプ','相性（あいしょう）','ふたりの相性。結婚前に見てもらう人も多い。','두 사람의 궁합. 결혼 전에 보는 사람도 많아요.','우리 궁합 한번 볼까?','私たちの相性、見てみる？'],
+ ['운세','運勢','ウンセ','運勢（うんせい）','その日・その年の運の流れ。新年には「신년운세」を見るのが定番。','그날, 그해의 운의 흐름. 새해에는 "신년운세"를 보는 게 단골 코스예요.','오늘의 운세를 확인했어요.','今日の運勢をチェックしました。'],
+ ['띠','—','ッティ','干支（えと）','生まれ年の動物。年齢を聞く代わりにもよく使う。','태어난 해의 동물. 나이를 묻는 대신 쓰기도 해요.','무슨 띠예요? — 양띠예요.','何年（なにどし）ですか？ — ひつじ年です。'],
+ ['일간','日干','イルガン','日干（にっかん）','生まれた日の天干。あなた自身をあらわす文字。','태어난 날의 천간. 나 자신을 나타내는 글자예요.','제 일간은 계수예요.','私の日干は癸水（みずのと）です。'],
+ ['오행','五行','オヘン','五行（ごぎょう）','木・火・土・金・水のこと。韓国語では 목・화・토・금・수。','목·화·토·금·수. 일본어로는 木（もく）・火（か）・土（ど）・金（ごん）・水（すい）.','오행 중에 목이 부족해요.','五行のうち、木が足りません。'],
+ ['용신','用神','ヨンシン','用神（ようじん）','命式のバランスを整えてくれる、あなたの味方の気。','명식의 균형을 잡아 주는, 내 편이 되는 기운이에요.','제 용신은 화래요.','私の用神は火だそうです。'],
+ ['재물운','財物運','チェムルン','金運（きんうん）','お金にまつわる運。「재물」は財産のこと。','돈과 관련된 운. 일본어로는 金運이라고 해요.','올해는 재물운이 좋대요.','今年は金運がいいそうです。'],
+ ['도화살','桃花煞','トファサル','モテ運（もてうん）','異性を惹きつける魅力の星。「モテる人」への冗談でもよく使う。','이성을 끄는 매력의 별. "인기 많은 사람"을 놀릴 때도 자주 써요.','너 도화살 있지?','あんた、モテる星持ってるでしょ？'],
+ ['역마살','驛馬煞','ヨンマサル','駅馬（えきば）','じっとしていられず、移動や引っ越しが多い運命。','가만히 못 있고 이동이나 이사가 많은 운명이에요.','역마살이 껴서 해외만 다녀요.','駅馬の星があって、海外ばかり飛び回ってます。'],
+ ['삼재','三災','サムジェ','厄年（やくどし）','12年ごとに巡ってくる、3年続く「気をつける時期」。日本の厄年に近い。','12년마다 돌아와 3년 동안 이어지는 "조심할 시기". 일본의 厄年과 비슷해요.','올해 삼재라서 조심하고 있어요.','今年は三災なので、気をつけています。'],
+ ['철학관','哲學館','チョラックァン','占いの館（やかた）','韓国で四柱推命を見てくれるお店の呼び名。「哲学館」と書くのがおもしろいところ。','사주를 봐 주는 가게. 일본에서는 占いの館라고 부르는 느낌이에요.','친구랑 철학관에 다녀왔어요.','友だちと占いの館に行ってきました。']];
+const canSpeak='speechSynthesis' in window;
+function renderWords(){
+ const w=x.w;
+ $('wgrid').innerHTML=WORDS.map((d,i)=>`<article class="wc"><div class="hd"><span class="ko" lang="ko">${d[0]}</span><span class="hj">${d[1]}</span></div><span class="kn">${LANG==='ja'?'［'+d[2]+'］':w.jp+d[3]}</span><p>${LANG==='ja'?d[4]+' 日本語では'+d[3]+'。':d[5]}</p><div class="ex"><b lang="ko">${d[6]}</b><span lang="ja">${d[7]}</span></div>${canSpeak?`<button type="button" class="sp" data-w="${i}">${w.listen}</button>`:''}</article>`).join('');
+}
+function renderMine(){
+ if(!A)return;const s=A.dm,a=P.y[1],J=TX.ja,K=TX.ko;
+ $('mine').innerHTML=LANG==='ja'?x.w.mine(ST[s],K.STY[s],STKK[s],J.EL[A.de],K.EL[A.de],ELKK[A.de],J.ANI[a],K.ANI[a]+'띠',ANKK[a]):x.w.mine(ST[s],`${J.STY[s]}（${ST[s]}）`,J.ANI[a],`${J.ANI[a]}年（${J.ANI[a]}どし）`);
+}
+$('wgrid').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b)return;const d=WORDS[+b.dataset.w];
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d[0]+'. '+d[6]);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u);}catch(_){}});
+function render(){
+ seen.add(ch);
+ $('chaps').innerHTML=x.chaps.map((c,i)=>`<button type="button" data-i="${i}" aria-current="${i===ch}" class="${seen.has(i)?'done':''}">${c}</button>`).join('');
+ $('stage').innerHTML=HD(ch+1,x.chaps[ch])+CH[ch]();
+ $('prev').style.visibility=ch===0?'hidden':'visible';
+ $('next').textContent=ch===CH.length-1?x.first:x.next(x.chaps[ch+1]);
+}
+function go(i){ch=mod(i,CH.length);render();$('room').scrollIntoView({behavior:'smooth',block:'start'});}
+function head(){
+ const [y,m,d]=O.date.split('-');
+ $('who').textContent=x.who(O.sample,O.name,y,+m,+d,O.sex==='f'?x.s.sexF:x.s.sexM);
+ if(O.sample)$('heroSay').textContent=x.say0;else $('heroSay').innerHTML=x.sayDone(nm(),ST[A.dm],esc(x.DM[A.dm].img),x.JOB[top(A)][0]);
+}
+function applyLang(){
+ document.documentElement.lang=LANG;document.title=x.title;
+ document.querySelectorAll('[data-k]').forEach(el=>{el.textContent=x.s[el.dataset.k];});
+ $('a-name').placeholder=x.ph.name;$('code').placeholder=x.ph.code;
+ const fv=$('a-fix').value||'0';
+ $('a-fix').innerHTML=[0,19,2,-18,25,-30].map((v,i)=>`<option value="${v}">${x.fix[i]}</option>`).join('');$('a-fix').value=fv;
+ $('faqList').innerHTML=x.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+ $('tk').innerHTML=x.tk.map(([l,v])=>`<tr><th>${l}</th><td>${v}</td></tr>`).join('');
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));
+ $('unlMsg').textContent='';$('copyMsg').textContent='';
+ renderPlans();renderWords();renderMine();
+}
+function setLang(l){
+ LANG=l;x=TX[l];try{localStorage.setItem('mimi-lang',l);}catch(_){}
+ applyLang();if(O){head();render();}else $('heroSay').textContent=x.say0;
+}
+function run(o,anim){
+ O=o;P=calc(o);A=analyze(P);ch=0;seen.clear();head();renderMine();
+ if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){render();return;}
+ const st=x.load;
+ $('stage').innerHTML=`<div id="load"><svg aria-hidden="true"><use href="#mimi"/></svg><span id="lt">${st[0]}</span><div class="prog"><i id="lp"></i></div></div>`;
+ let i=0;const t=setInterval(()=>{i++;$('lp').style.width=Math.min(i/st.length*100,100)+'%';if(i<st.length)$('lt').textContent=st[i];else{clearInterval(t);render();}},450);
+}
+
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b&&b.dataset.l!==LANG)setLang(b.dataset.l);});
+$('chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i);});
+$('prev').addEventListener('click',()=>go(ch-1));
+$('next').addEventListener('click',()=>go(ch+1));
+$('stage').addEventListener('click',e=>{const b=e.target.closest('.yb');if(b){YR=+b.dataset.y;render();}if(e.target.closest('.gopm'))$('premium').scrollIntoView({behavior:'smooth',block:'start'});});
+$('stage').addEventListener('submit',e=>{
+ if(e.target.id!=='fb')return;e.preventDefault();
+ const d=$('b-date').value;if(!d){$('bErr').textContent=x.gu.err;return;}
+ B={date:d,time:$('b-time').value,sex:$('b-f').checked?'f':'m'};
+ try{localStorage.setItem('mimi-b',JSON.stringify(B));}catch(_){}
+ render();
+});
+$('plans').addEventListener('click',e=>{const b=e.target.closest('button[data-ch]');if(b)go(+b.dataset.ch);});
+$('unl').addEventListener('submit',async e=>{
+ e.preventDefault();const v=$('code').value.normalize('NFKC').trim().toUpperCase(),m=x.pr.msg;
+ if(!v){$('unlMsg').textContent=m.empty;return;}
+ let h='';try{h=await sha('mimi:'+v);}catch(_){$('unlMsg').textContent=m.nocrypto;return;}
+ const k=Object.keys(CFG.hash).find(q=>CFG.hash[q]===h);
+ if(!k){$('unlMsg').textContent=m.bad;return;}
+ PAID.add(k);try{localStorage.setItem('mimi-paid',JSON.stringify([...PAID]));}catch(_){}
+ $('code').value='';$('unlMsg').textContent=m.ok(x.pr.plans[k][0]);
+ renderPlans();go(k==='report'?8:9);
+});
+const readA=()=>({date:$('a-date').value,time:$('a-time').value,sex:$('a-f').checked?'f':'m',unk:$('a-unk').checked,fix:+$('a-fix').value,name:$('a-name').value.trim()});
+const syncUnk=()=>{$('a-time').disabled=$('a-unk').checked;};
+$('a-unk').addEventListener('change',syncUnk);
+$('fa').addEventListener('submit',e=>{
+ e.preventDefault();const o=readA();
+ if(!o.date){$('a-date').focus();$('heroSay').textContent=x.sayNo;return;}
+ try{localStorage.setItem('mimi-a',JSON.stringify(o));}catch(_){}
+ run(o,true);$('room').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('copy').addEventListener('click',async()=>{
+ const c=x.copy,L=ngList(A,P);
+ const t=[c.title,c.mei+[P.h,P.d,P.m,P.y].map(v=>v?gz(v[0],v[1]):'??').join(' '),c.job(x.JOB[top(A)][0],x.EL[A.de],x.DM[A.dm].sk),c.ng+L.map(v=>v[0]).join(x.cm),...[career(A),love(A,P.sex),wealth(A),marriage(A,P,P.sex),health(A)].map((r,i)=>c.line(c.cats[i],rk(r.s),r.s))].join('\n');
+ try{await navigator.clipboard.writeText(t);$('copyMsg').textContent=c.done;}catch(_){$('copyMsg').textContent=c.fail;}
+});
+
+let sa=null,sl=null;
+try{sa=JSON.parse(localStorage.getItem('mimi-a'));B=JSON.parse(localStorage.getItem('mimi-b'));sl=localStorage.getItem('mimi-lang');}catch(_){}
+LANG=sl==='ko'||sl==='ja'?sl:/^ko/i.test(navigator.language||'')?'ko':'ja';x=TX[LANG];
+applyLang();
+const st0=sa&&sa.date?sa:{date:'1992-03-08',time:'09:40',sex:'f',unk:false,fix:0,name:'',sample:true};
+$('a-date').value=st0.date;$('a-time').value=st0.time||'';$('a-unk').checked=!!st0.unk;$('a-fix').value=String(st0.fix||0);$('a-name').value=st0.name||'';
+(st0.sex==='m'?$('a-m'):$('a-f')).checked=true;syncUnk();
+run(st0,false);
+
+}
+</script>
+</body>
+</html>
