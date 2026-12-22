@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>タロット占い</title>
+<meta name="claude:search" content="A tarot card reading page in Japanese and Korean. The visitor picks one worry (love, work, money, relationships or today's fortune), chooses a one-card or three-card spread, picks face-down cards from a shuffled deck of the 22 major arcana, and reads the interpretation. Deep plum night background with gold-trimmed cards that flip over. Also known as a fortune-telling site or 타로 점.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Gowun+Batang:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d1029;--deep:#140a1d;--ink:#f6eedd;--mute:#c9b8d6;--gold:#e6c37a;--rose:#ff8f7e;--card:#fbf3e2;--cardink:#3a2048}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Noto Sans KR",sans-serif;overflow-x:clip}
+:lang(ko) body,html[lang=ko] body{font-family:"Gowun Batang","Zen Kaku Gothic New",serif}
+h1,h2,.serif{font-family:"Shippori Mincho B1","Gowun Batang",serif;font-weight:800;line-height:1.1;margin:0}
+html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] .serif{font-family:"Gowun Batang",serif;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+main{max-width:1000px;margin:0 auto;padding:0 18px 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;max-width:1000px;margin:0 auto}
+.brand{font-size:15px;color:var(--gold);letter-spacing:.04em}
+.lang{display:flex;border:1px solid #5a3f6e;border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;padding:8px 16px;min-height:40px;font-size:14px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--deep);font-weight:700}
+.hero{text-align:center;padding:18px 0 8px}
+.hero h1{font-size:clamp(34px,6vw,52px);color:var(--ink)}
+.hero p{color:var(--mute);margin:12px auto 0;max-width:34em}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1px 1px at 12% 20%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff9 50%,transparent),radial-gradient(1px 1px at 40% 70%,#fff6 50%,transparent),radial-gradient(1px 1px at 88% 60%,#fff7 50%,transparent),radial-gradient(1.5px 1.5px at 25% 88%,#fff5 50%,transparent),radial-gradient(1px 1px at 62% 35%,#fff6 50%,transparent)}
+</style>
+<div class="sky"></div>
+<header>
+  <div class="brand serif">✦ TAROT</div>
+  <div class="hdr">
+  <button id="mute" class="mute" aria-pressed="false" aria-label="Sound">♪</button>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="l-ja" aria-pressed="true">日本語</button>
+    <button id="l-ko" aria-pressed="false">한국어</button>
+  </div>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <h1 data-i="title">ひとつの悩みに、<br>カードが答えます</h1>
+  <p data-i="lead">悩みを選んで、心を落ち着けてカードを引いてください。大アルカナ22枚があなたへのメッセージを届けます。</p>
+  <div class="hc" id="hc"></div>
+</section>
+
+<style>
+.steps{display:flex;justify-content:center;gap:8px;margin:26px 0 18px;flex-wrap:wrap}
+.steps span{font-size:13px;color:var(--mute);padding:4px 12px;border-radius:99px;border:1px solid #4a3360}
+.steps span.on{background:var(--rose);border-color:var(--rose);color:var(--deep);font-weight:700}
+.stage{background:var(--deep);border-radius:22px;padding:clamp(18px,4vw,36px);min-height:420px}
+.stage h2{font-size:clamp(22px,3.4vw,30px);text-align:center;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.opt{background:#2a1838;border:1px solid #4a3360;border-radius:16px;padding:20px 14px;text-align:center;min-height:120px;transition:transform .2s,border-color .2s}
+.opt:hover{transform:translateY(-3px);border-color:var(--gold)}
+.opt b{display:block;font-size:30px;color:var(--gold);line-height:1.2;font-family:"Shippori Mincho B1",serif}
+.opt strong{display:block;font-size:17px;margin-top:6px}
+.opt small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.back{display:block;margin:22px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px}
+</style>
+<div class="steps" id="steps"></div>
+<section class="stage" id="stage" aria-live="polite"></section>
+<p style="text-align:center;color:var(--mute);font-size:13px;margin-top:18px" data-i="note">※ 占いはエンターテインメントです。前向きなヒントとしてお楽しみください。</p>
+</main>
+
+<style>
+.deckhint{text-align:center;color:var(--mute);margin:-10px 0 18px}
+.deck{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:0 auto}
+.cb{width:60px;height:96px;border:0;padding:0;background:none;position:relative;transition:transform .25s,filter .25s;transform:rotate(var(--r))}
+.cb svg,.bk svg{width:100%;height:100%;display:block}
+.cb:hover{transform:translateY(-8px) scale(1.08);filter:drop-shadow(0 0 10px #ffd6f0)}
+.cb.picked{animation:pk .55s forwards;pointer-events:none}
+@keyframes pk{40%{transform:translateY(-34px) scale(1.3);filter:drop-shadow(0 0 18px #fff)}100%{transform:translateY(-10px) scale(.9);opacity:.15}}
+.deck.shuf .cb{animation:shuf .9s cubic-bezier(.5,0,.3,1.3)}
+@keyframes shuf{45%{transform:translate(var(--x),var(--y)) rotate(var(--rr)) scale(.8)}100%{transform:rotate(var(--r))}}
+.flip.wait{animation:wob 1s ease-in-out infinite}
+@keyframes wob{50%{transform:translateY(-6px) rotate(2deg)}}
+.flip.pop{animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.18)}}
+.pt{position:fixed;pointer-events:none;z-index:55;line-height:1}
+.flash{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:50;animation:fl .5s forwards}
+@keyframes fl{from{opacity:.45}to{opacity:0}}
+.lucky{position:fixed;left:50%;top:40%;z-index:60;pointer-events:none;font:800 clamp(44px,11vw,86px)/1 "Shippori Mincho B1",serif;color:#ffd166;text-shadow:0 0 24px #ff8fab,0 5px 0 #b8336a;white-space:nowrap;animation:lk 2s forwards}
+@keyframes lk{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.2) rotate(4deg);opacity:1}70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-80%);opacity:0}}
+.hc{display:flex;justify-content:center;margin:22px 0 0}
+.hc>div{width:clamp(70px,16vw,104px);aspect-ratio:3/5;margin:0 -8px;animation:fly 4s ease-in-out infinite;filter:drop-shadow(0 10px 18px #0007)}
+.hc>div:nth-child(1){--a:-12deg;animation-delay:-1s}.hc>div:nth-child(2){--a:0deg;z-index:1;margin-top:-14px}.hc>div:nth-child(3){--a:12deg;animation-delay:-2s}
+@keyframes fly{0%,100%{transform:rotate(var(--a)) translateY(0)}50%{transform:rotate(var(--a)) translateY(-10px)}}
+.hc .face{position:static;transform:none;height:100%}.hc .nm:empty{display:none}
+.count{text-align:center;margin-top:18px;font-size:18px;color:var(--gold)}
+.spread{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);flex-wrap:wrap;margin-bottom:26px}
+.slot{text-align:center;width:clamp(110px,26vw,170px)}
+.slot .pos{font-size:14px;color:var(--rose);margin-bottom:8px;font-weight:700}
+.flip{perspective:900px;aspect-ratio:3/5}
+.inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.flip.open .inner{transform:rotateY(180deg)}
+.face,.bk{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{border:2px solid var(--gold);background:#3b1f52 repeating-linear-gradient(45deg,transparent 0 9px,#e6c37a33 9px 10px)}
+.face{transform:rotateY(180deg);background:var(--cbg);color:var(--cardink);border:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7% 5% 8%;overflow:hidden}
+.rev .face{transform:rotateY(180deg) rotate(180deg)}
+.face svg{width:100%;flex:1;display:block}
+.face .rn,.face .nm{background:#fff;border-radius:99px;font-family:"Shippori Mincho B1","Gowun Batang",serif;font-weight:800;line-height:1.3;text-align:center}
+.face .rn{font-size:clamp(10px,2vw,13px);color:#b27a1e;padding:0 9px}
+.face .nm{font-size:clamp(11px,2.2vw,15px);padding:2px 10px}
+.flip.open .face::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffffb0 50%,transparent 65%);animation:shine 1s .55s both}
+@keyframes shine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+.slot .flip{filter:drop-shadow(0 12px 22px #0009)}
+.mini{width:64px;aspect-ratio:3/4;border-radius:10px;border:2px solid #fff;display:grid;place-items:center;overflow:hidden}
+.mini svg{width:100%}.mini.r svg{transform:rotate(180deg)}
+.rc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.mute{background:none;border:1px solid #5a3f6e;border-radius:99px;min-width:44px;min-height:40px;color:var(--gold)}
+.mute[aria-pressed=true]{color:#6d5a7d;text-decoration:line-through}
+.hdr{display:flex;gap:8px}
+.read{display:grid;gap:14px}
+.rc{background:#2a1838;border-radius:16px;padding:18px 20px;border-left:4px solid var(--gold)}
+.rc.r{border-left-color:var(--rose)}
+.rc h3{margin:0 0 4px;font-size:19px;font-family:"Shippori Mincho B1","Gowun Batang",serif}
+.rc .tag{font-size:13px;color:var(--mute)}
+.rc p{margin:8px 0 0}
+.rc .hint{color:var(--gold)}
+.sum{background:var(--gold);color:var(--deep);border-radius:16px;padding:20px;font-size:17px}
+.sum p{margin:0 0 10px;line-height:1.8}.sum mark{background:#fff6;color:#b0275e;font-weight:800;border-radius:4px;padding:0 2px}.sum p:last-child{margin:0;font-weight:700}.sum h3{margin:0 0 10px;font-size:20px;font-family:"Shippori Mincho B1","Gowun Batang",serif}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:99px;padding:12px 24px;min-height:46px;background:var(--rose);color:var(--deep);font-weight:700}
+.btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold)}
+.cta{background:#fff;color:var(--cardink);border-radius:18px;padding:22px;text-align:center;border:3px solid #ffd6e8}
+.cta h3{margin:0 0 4px;font-size:20px;font-family:"Shippori Mincho B1","Gowun Batang",serif}
+.cta p{margin:0 0 14px;color:#6d5a7d;font-size:15px}
+.cta .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none}
+.cta .rsv{background:#ff8fab;color:#3a1022}.cta .line{background:#06c755;color:#fff}
+.cta a:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.hide{opacity:0;transform:translateY(10px)}
+.show{transition:opacity .6s,transform .6s;opacity:1;transform:none}
+</style>
+
+<script>
+{
+const C=[
+{s:"✧",ja:["愚者","新しい始まり、自由な一歩","無計画、軽はずみ","先入観を捨てて、出会いに飛び込んでみて","新しい挑戦を始める好機です","衝動買いには少し注意","気取らない素直さが人を引き寄せます"],ko:["바보","새로운 시작, 자유로운 한 걸음","무계획, 경솔함","선입견 없이 새로운 만남에 뛰어들어 보세요","새로운 도전을 시작하기 좋은 때예요","충동구매는 조금 조심하세요","꾸밈없는 솔직함이 사람을 끌어당겨요"]},
+{s:"∞",ja:["魔術師","才能を発揮する、創造の力","空回り、準備不足","自分から話しかけると流れが動きます","持っているスキルを形にするときです","工夫しだいで収入アップのチャンス","会話の主導権を握れる日です"],ko:["마법사","재능 발휘, 창조의 힘","헛돌기, 준비 부족","먼저 말을 걸면 흐름이 움직여요","가진 능력을 결과로 만들 때예요","아이디어로 수입을 늘릴 기회","대화를 이끌어 갈 수 있는 날이에요"]},
+{s:"☾",ja:["女教皇","直感、静かな知恵","神経質、心を閉ざす","焦らず、相手の本音を感じ取って","学びや資格の勉強に向いています","堅実な管理が吉","聞き役に回ると信頼が深まります"],ko:["여사제","직감, 조용한 지혜","예민함, 마음을 닫음","서두르지 말고 상대의 속마음을 느껴 보세요","공부나 자격증 준비에 좋은 때예요","꼼꼼한 관리가 길해요","들어 주는 쪽이 되면 신뢰가 깊어져요"]},
+{s:"❀",ja:["女帝","豊かさ、愛情、実り","わがまま、甘えすぎ","愛情が満ちて関係が深まる時期","努力が実を結び始めます","豊かさに恵まれます。たまには自分にご褒美も","温かい気づかいが喜ばれます"],ko:["여황제","풍요, 애정, 결실","제멋대로, 지나친 의존","사랑이 가득해 관계가 깊어지는 시기","노력이 결실을 맺기 시작해요","넉넉함이 찾아와요. 가끔은 나에게 선물도","따뜻한 배려가 기쁨을 줘요"]},
+{s:"♔",ja:["皇帝","安定、責任、リーダーシップ","頑固、支配的","誠実な態度が信頼につながります","リーダー役を任されそう","計画的な貯蓄で安定します","筋を通すと尊敬されます"],ko:["황제","안정, 책임, 리더십","고집, 지배적","성실한 태도가 신뢰로 이어져요","리더 역할을 맡게 될지도 몰라요","계획적인 저축으로 안정돼요","원칙을 지키면 존경받아요"]},
+{s:"⚜",ja:["教皇","信頼、教え、伝統","形式にとらわれる、独りよがり","周囲に祝福される関係","先輩や上司のアドバイスが鍵","専門家に相談すると安心です","目上の人との縁が開けます"],ko:["교황","신뢰, 가르침, 전통","형식에 얽매임, 독선","주변의 축복을 받는 관계","선배나 상사의 조언이 열쇠예요","전문가와 상담하면 안심이에요","윗사람과의 인연이 열려요"]},
+{s:"♡",ja:["恋人","選択、ときめき、調和","迷い、誘惑","心がときめく出会いや進展がありそう","好きなことを選ぶと道が開けます","本当に必要な物だけを選んで","気の合う仲間に恵まれます"],ko:["연인","선택, 설렘, 조화","망설임, 유혹","마음이 설레는 만남이나 진전이 있을 거예요","좋아하는 일을 고르면 길이 열려요","정말 필요한 것만 골라요","마음 맞는 사람들을 만나요"]},
+{s:"➶",ja:["戦車","前進、勝利、行動力","暴走、空回り","積極的なアプローチが吉","目標に向かって一気に進めます","勢いはありますが、大きな出費は慎重に","ライバルが良い刺激になります"],ko:["전차","전진, 승리, 행동력","폭주, 헛돌기","적극적으로 다가가는 것이 길해요","목표를 향해 단숨에 나아갈 수 있어요","기세는 좋지만 큰 지출은 신중히","라이벌이 좋은 자극이 돼요"]},
+{s:"♌",ja:["力","内なる強さ、忍耐","自信喪失、無理をする","優しさと粘り強さで心をつかめます","地道に続けた力が評価されます","コツコツ型の貯金が実ります","寛大さが関係を守ります"],ko:["힘","내면의 힘, 인내","자신감 상실, 무리함","다정함과 끈기로 마음을 얻어요","꾸준히 해 온 힘이 인정받아요","차곡차곡 모은 저축이 열매 맺어요","너그러움이 관계를 지켜요"]},
+{s:"✺",ja:["隠者","内省、探求","孤立、閉じこもる","一人の時間で本当の気持ちを確かめて","じっくり研究・準備する時期","本当に必要か見直すと節約に","少数の深い付き合いを大切に"],ko:["은둔자","성찰, 탐구","고립, 틀어박힘","혼자만의 시간으로 진짜 마음을 확인해요","차분히 연구하고 준비할 시기예요","꼭 필요한지 다시 보면 절약돼요","소수의 깊은 관계를 소중히 해요"]},
+{s:"☸",ja:["運命の輪","転機、チャンス","タイミングのずれ","思いがけない縁が巡ってきます","流れが変わります。チャンスを逃さないで","金運の波が上向きです","偶然の再会に意味があります"],ko:["운명의 수레바퀴","전환점, 기회","타이밍 어긋남","뜻밖의 인연이 찾아와요","흐름이 바뀌어요. 기회를 놓치지 마세요","금전운의 물결이 상승해요","우연한 재회에 의미가 있어요"]},
+{s:"⚖",ja:["正義","公平、バランス、判断","不公平、偏り","対等な関係を意識して","正しい判断が評価されます","収支のバランスを見直して","公平な態度が信頼を生みます"],ko:["정의","공정, 균형, 판단","불공정, 치우침","대등한 관계를 의식해요","올바른 판단이 인정받아요","수입과 지출의 균형을 점검해요","공평한 태도가 신뢰를 만들어요"]},
+{s:"⟁",ja:["吊るされた男","忍耐、視点を変える","報われない我慢、停滞","相手の立場で考えると見えるものがあります","今は耐えて準備する時です","今は守りの姿勢で","一歩引くと関係がうまくいきます"],ko:["매달린 사람","인내, 관점 바꾸기","보람 없는 참음, 정체","상대 입장에서 생각하면 보이는 것이 있어요","지금은 버티며 준비할 때예요","지금은 지키는 자세로","한 발 물러서면 관계가 잘 풀려요"]},
+{s:"✣",ja:["死神","終わりと再生、変化","変化を恐れる、未練","古い関係を手放すと新しい縁が来ます","区切りをつけて次のステージへ","不要な固定費を整理して","関係の形が変わる時期です"],ko:["죽음","끝과 새로운 시작, 변화","변화를 두려워함, 미련","낡은 관계를 놓으면 새 인연이 와요","매듭짓고 다음 단계로","불필요한 고정비를 정리해요","관계의 모양이 바뀌는 시기예요"]},
+{s:"♒",ja:["節制","調和、節度","アンバランス、やりすぎ","穏やかなペースで愛を育てて","チームワークで成果が出ます","使いすぎず、貯めすぎず","間に入る調整役が向いています"],ko:["절제","조화, 절도","불균형, 지나침","잔잔한 속도로 사랑을 키워 가요","팀워크로 성과가 나요","너무 쓰지도, 너무 아끼지도 않게","사이에서 조율하는 역할이 잘 맞아요"]},
+{s:"♆",ja:["悪魔","誘惑、執着","解放、断ち切る","執着しすぎていないか見直して","惰性の働き方に注意","浪費やギャンブル的な出費に注意","依存的な関係からは距離を"],ko:["악마","유혹, 집착","해방, 끊어냄","너무 집착하고 있지 않은지 돌아봐요","타성에 젖은 일 방식을 주의해요","낭비나 도박성 지출을 주의해요","의존적인 관계와는 거리를 둬요"]},
+{s:"ϟ",ja:["塔","突然の変化、崩壊","危機回避、小さな混乱","思いがけない展開にも冷静に","計画の見直しが必要です","急な出費に備えて","本音がぶつかり合うかも"],ko:["탑","갑작스러운 변화, 무너짐","위기 회피, 작은 혼란","뜻밖의 전개에도 침착하게","계획을 다시 점검해야 할 때예요","갑작스러운 지출에 대비해요","속마음이 부딪칠 수도 있어요"]},
+{s:"★",ja:["星","希望、ひらめき","失望、理想が高すぎる","憧れの恋が近づいてきます","夢に向けて動き出すときです","将来への投資を考えてみて","新しい仲間と出会えます"],ko:["별","희망, 영감","실망, 너무 높은 이상","동경하던 사랑이 가까워져요","꿈을 향해 움직일 때예요","미래를 위한 투자를 생각해 봐요","새로운 친구를 만날 수 있어요"]},
+{s:"☽",ja:["月","不安、曖昧さ、直感","霧が晴れる、真実が見える","相手の気持ちは焦らず確かめて","情報をよく確認して","うまい話には要注意","噂より本人の言葉を信じて"],ko:["달","불안, 애매함, 직감","안개가 걷힘, 진실이 보임","상대의 마음은 서두르지 말고 확인해요","정보를 꼼꼼히 확인해요","너무 좋은 이야기는 조심해요","소문보다 본인의 말을 믿어요"]},
+{s:"☼",ja:["太陽","成功、喜び、活力","一時的な不調、自信過剰","明るく楽しい恋の時期","努力が認められ成功へ","金運良好。楽しいことに使って","みんなの中心で輝けます"],ko:["태양","성공, 기쁨, 활력","일시적인 부진, 자만","밝고 즐거운 연애의 시기","노력이 인정받아 성공으로","금전운 좋음. 즐거운 일에 써요","모두의 중심에서 빛나요"]},
+{s:"✵",ja:["審判","復活、決断、目覚め","後悔、決められない","過去の縁が再び動き出します","再挑戦が実を結びます","以前の努力がお金になって返ってきます","昔の友人から連絡がありそう"],ko:["심판","부활, 결단, 깨어남","후회, 결정하지 못함","지난 인연이 다시 움직여요","재도전이 결실을 맺어요","예전의 노력이 돈으로 돌아와요","옛 친구에게서 연락이 올지도 몰라요"]},
+{s:"◎",ja:["世界","完成、達成","未完成、あと一歩","幸せな関係が形になります","大きな目標を達成できます","満ち足りた金運です","世界が広がる出会いがあります"],ko:["세계","완성, 달성","미완성, 한 걸음 더","행복한 관계가 결실을 맺어요","큰 목표를 이룰 수 있어요","만족스러운 금전운이에요","세계가 넓어지는 만남이 있어요"]}
+];
+const sp=(x,y,s,c="#fff")=>`<path d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}z" fill="${c}"/>`;
+const st=(cx,cy,R,c)=>{let d="";for(let i=0;i<10;i++){const r=i%2?R*.45:R,a=Math.PI/5*i-Math.PI/2;d+=(i?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${c}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`};
+const ht=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-8 3-10-1-10-4A5 5 0 0 1 0-5A5 5 0 0 1 10-4C10-1 8 3 0 8Z" fill="${c}" stroke="#fff" stroke-width="1"/>`;
+const F=(x,y,s=1,z)=>`<g transform="translate(${x} ${y}) scale(${s})">`+(z?`<path d="M-9 0q3 2.5 6 0M3 0q3 2.5 6 0" stroke="#3a2048" stroke-width="1.6" fill="none" stroke-linecap="round"/>`:`<circle cx="-6" r="2.5" fill="#3a2048"/><circle cx="6" r="2.5" fill="#3a2048"/><circle cx="-5.1" cy="-.9" r=".85" fill="#fff"/><circle cx="6.9" cy="-.9" r=".85" fill="#fff"/>`)+`<ellipse cx="-10.5" cy="4.5" rx="3.2" ry="2" fill="#ff8fab" opacity=".65"/><ellipse cx="10.5" cy="4.5" rx="3.2" ry="2" fill="#ff8fab" opacity=".65"/><path d="M-3 4.5q3 3 6 0" stroke="#3a2048" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`;
+const B=(c,x=50,y=66,r=22)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/>`+F(x,y,r/22);
+const BG=["#cfeaff","#e3d4ff","#d4dcff","#ffd9e6","#ffe8b8","#f4e3cc","#ffd6e8","#ccf0f0","#ffe1c4","#ddd6f0","#fff0b3","#d9f2d9","#e0ecff","#e8e4f4","#d4f0ff","#f0d4ff","#ffd9d0","#b8b4ff","#4b4690","#ffe6a8","#ffe0f0","#d0f5e6"];
+const A=[
+b=>B("#fff6df")+`<path d="M38 48l7-18 9 18z" fill="#9ad0f5" stroke="#fff" stroke-width="1.5"/><circle cx="45" cy="30" r="3" fill="#ffd166"/><line x1="68" y1="34" x2="80" y2="86" stroke="#a86b3c" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="33" r="8" fill="#ff8fa3" stroke="#fff" stroke-width="1.5"/>`+sp(20,30,5)+sp(84,98,4),
+b=>B("#fff")+`<rect x="38" y="28" width="24" height="18" rx="3" fill="#4a2f66"/><rect x="32" y="44" width="36" height="5" rx="2.5" fill="#4a2f66"/><rect x="38" y="40" width="24" height="3" fill="#ff8fa3"/><line x1="70" y1="86" x2="82" y2="60" stroke="#4a2f66" stroke-width="3" stroke-linecap="round"/>`+st(84,56,8,"#ffd166")+`<text x="50" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5aa6">∞</text>`,
+b=>B("#fff")+`<circle cx="50" cy="38" r="9" fill="#ffd166"/><circle cx="55" cy="35" r="8" fill="${b}"/><rect x="64" y="74" width="20" height="15" rx="2" fill="#7a9cf0" stroke="#fff" stroke-width="1.5"/><line x1="74" y1="74" x2="74" y2="89" stroke="#fff"/>`+sp(22,40,4)+sp(80,28,3),
+b=>B("#fff")+[36,43,50,57,64].map((x,i)=>`<circle cx="${x}" cy="${[47,45,43,45,47][i]}" r="5" fill="${["#ff8fab","#ffd166","#ff6b8b","#ffd166","#ff8fab"][i]}" stroke="#fff"/>`).join("")+ht(82,94,1,"#ff6b8b")+ht(18,30,.7,"#ff8fab"),
+b=>B("#fff")+`<path d="M35 48L37 29L44 38L50 26L56 38L63 29L65 48Z" fill="#ffc94d" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="50" cy="41" r="2.5" fill="#ff5a7a"/>`+st(18,94,5,"#ffd166")+st(84,30,4,"#fff"),
+b=>B("#fff")+`<path d="M40 49L50 18L60 49Z" fill="#fff" stroke="#d9a441" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="34" r="3" fill="#d9a441"/><circle cx="80" cy="74" r="5" fill="none" stroke="#d9a441" stroke-width="2.5"/><path d="M80 79v14m0-4h4m-4-4h4" stroke="#d9a441" stroke-width="2.5" fill="none"/>`+sp(20,30,4),
+b=>B("#fff",33,72,15)+B("#fff",67,72,15)+ht(50,40,1.7,"#ff6b8b")+sp(24,36,4)+sp(78,32,3)+sp(50,100,3),
+b=>B("#fff",50,50,17)+`<rect x="24" y="62" width="52" height="22" rx="8" fill="#ff8fab" stroke="#fff" stroke-width="2"/>`+[32,68].map(x=>`<circle cx="${x}" cy="88" r="8" fill="#4a2f66" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="88" r="2.5" fill="#fff"/>`).join("")+st(50,73,5,"#ffd166")+`<line x1="78" y1="62" x2="78" y2="26" stroke="#4a2f66" stroke-width="2"/><path d="M78 26l13 5-13 5z" fill="#ffd166"/>`,
+b=>`<circle cx="50" cy="64" r="31" fill="#ffb26b" stroke="#fff" stroke-width="2"/><circle cx="33" cy="42" r="6" fill="#ffd99a"/><circle cx="67" cy="42" r="6" fill="#ffd99a"/><circle cx="50" cy="66" r="20" fill="#ffd99a"/>`+F(50,64)+`<circle cx="74" cy="40" r="5" fill="#ff8fab" stroke="#fff"/>`+ht(84,98,.8,"#ff6b8b"),
+b=>`<path d="M24 76Q24 30 50 30Q76 30 76 76Z" fill="#8f7aa8" stroke="#fff" stroke-width="2"/>`+B("#fff",50,68,17)+`<line x1="81" y1="48" x2="81" y2="58" stroke="#4a2f66" stroke-width="2"/><circle cx="81" cy="66" r="14" fill="#ffe08a" opacity=".5"/><rect x="75" y="58" width="12" height="15" rx="3" fill="#ffd166" stroke="#4a2f66" stroke-width="1.5"/>`+sp(18,22,4)+st(30,100,3,"#fff"),
+b=>`<circle cx="50" cy="62" r="33" fill="#ffd166" stroke="#fff" stroke-width="3"/>`+[0,45,90,135].map(a=>`<line x1="50" y1="30" x2="50" y2="94" transform="rotate(${a} 50 62)" stroke="#e0a33a" stroke-width="3"/>`).join("")+`<circle cx="50" cy="62" r="18" fill="#fff"/>`+F(50,62,.8)+sp(12,20,4)+sp(88,102,4),
+b=>B("#fff",50,74,20)+`<line x1="50" y1="20" x2="50" y2="54" stroke="#c98a1a" stroke-width="2.5"/><line x1="24" y1="26" x2="76" y2="26" stroke="#c98a1a" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="20" r="3" fill="#ffd166"/>`+[24,76].map(x=>`<line x1="${x}" y1="26" x2="${x}" y2="37" stroke="#c98a1a" stroke-width="1.5"/><path d="M${x-10} 37a10 6 0 0 0 20 0z" fill="#ffd166" stroke="#c98a1a" stroke-width="1.5"/>`).join(""),
+b=>`<line x1="14" y1="16" x2="86" y2="16" stroke="#a86b3c" stroke-width="5" stroke-linecap="round"/><ellipse cx="28" cy="20" rx="6" ry="3" fill="#7cc98a"/><ellipse cx="72" cy="20" rx="6" ry="3" fill="#7cc98a"/><line x1="50" y1="16" x2="50" y2="44" stroke="#c9a27a" stroke-width="2"/><g transform="rotate(180 50 66)">`+B("#fff")+`</g>`+sp(22,82,4)+sp(80,92,5),
+b=>`<path d="M28 94V60a22 22 0 0 1 44 0V94l-7.3-6-7.3 6-7.4-6-7.3 6-7.4-6z" fill="#fff" stroke="#e0d8f0" stroke-width="2"/>`+F(50,62)+[0,72,144,216,288].map(a=>`<circle cx="80" cy="34" r="5" transform="rotate(${a} 80 40)" fill="#ff8fab"/>`).join("")+`<circle cx="80" cy="40" r="3.5" fill="#ffd166"/>`+sp(18,30,4),
+b=>B("#fff")+`<path d="M34 46Q52 28 70 64" stroke="#7cc6f0" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 40h18l-3 14h-12z" fill="#ffd166" stroke="#fff" stroke-width="1.5"/><path d="M62 64h18l-3 14h-12z" fill="#ffd166" stroke="#fff" stroke-width="1.5"/>`+sp(82,26,4)+sp(20,96,3),
+b=>`<path d="M34 50l2-15 8 9z M66 50l-2-15-8 9z" fill="#ff6b8b" stroke="#fff"/><path d="M70 80Q92 84 86 62" stroke="#a368e0" stroke-width="3" fill="none"/><path d="M86 55l-6 9h12z" fill="#ff6b8b"/>`+B("#d9b8ff")+sp(18,26,4,"#ff8fab"),
+b=>`<rect x="34" y="36" width="32" height="58" rx="4" fill="#efe6fa" stroke="#fff" stroke-width="2"/><path d="M34 37v-9h6v4h6v-4h8v4h6v-4h6v9z" fill="#efe6fa" stroke="#fff" stroke-width="2"/>`+F(50,58,.8)+`<rect x="45" y="76" width="10" height="18" rx="5" fill="#8f7aa8"/><path d="M78 10l-11 19h8l-6 17 17-23h-9l6-13z" fill="#ffd166" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`+sp(18,24,4),
+b=>st(50,62,35,"#ffe066")+F(50,66,.85)+sp(14,18,5)+sp(86,22,4)+sp(18,100,3)+sp(86,96,4),
+b=>`<circle cx="46" cy="62" r="30" fill="#ffe08a"/><circle cx="62" cy="52" r="26" fill="${b}"/>`+F(30,72,.62,1)+`<text x="64" y="84" font-size="13" fill="#fff" font-weight="700">z</text><text x="75" y="73" font-size="9" fill="#fff" font-weight="700">z</text>`+sp(80,22,4)+sp(22,20,3)+sp(84,100,3),
+b=>[...Array(12)].map((_,i)=>`<path d="M50 20l5 12h-10z" transform="rotate(${i*30} 50 62)" fill="#ffb84d"/>`).join("")+`<circle cx="50" cy="62" r="24" fill="#ffd166" stroke="#fff" stroke-width="2"/>`+F(50,62),
+b=>B("#fff",50,72,20)+`<path d="M60 46L86 26L88 42Z" fill="#ffc94d" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`+sp(22,30,5)+sp(36,16,3)+sp(80,58,3)+ht(18,92,.6,"#ff8fab"),
+b=>`<circle cx="50" cy="62" r="35" fill="none" stroke="#7cc98a" stroke-width="5" stroke-dasharray="7 4"/><circle cx="50" cy="62" r="22" fill="#8fd3ff" stroke="#fff" stroke-width="2"/><path d="M33 56q6-7 11 0t8 6q-6 6-13 2z M58 76q6-4 10 0q-2 6-8 4z" fill="#7cc98a"/>`+F(50,62,.9)+sp(12,18,4)+sp(88,104,4)
+];
+const BACK=`<svg viewBox="0 0 60 96" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="58" height="94" rx="8" fill="#b79cf0" stroke="#fff" stroke-width="2"/><rect x="5" y="5" width="50" height="86" rx="6" fill="none" stroke="#ffffffaa" stroke-dasharray="2 3"/><circle cx="30" cy="48" r="13" fill="#ffe08a"/><circle cx="35" cy="44" r="11" fill="#b79cf0"/>${sp(15,20,4)}${sp(45,76,4)}${sp(46,20,2.5)}${sp(14,76,2.5)}${sp(30,86,2)}</svg>`;
+const face=(i,nm)=>`<div class="face" style="--cbg:${BG[i]}"><div class="rn">${["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"][i]}</div><svg viewBox="0 0 100 110" aria-hidden="true">${A[i](BG[i])}</svg><div class="nm">${nm}</div></div>`;
+const LUCKY=[10,17,19,21];
+const RSV="https://kculture23.stores.jp/reserve/kculture23";
+const LINE_URL=""; // LINE 친구 추가 주소(https://lin.ee/...)를 넣으면 버튼이 나타나요
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function burst(x,y,n,big){if(RM)return;for(let i=0;i<n;i++){const e=document.createElement("span");e.className="pt";e.textContent="✦★♥✧●"[i%5];e.style.color=["#ffd166","#ff8fab","#fff","#b79cf0","#8fd3ff"][i%5];e.style.left=x+"px";e.style.top=y+"px";e.style.fontSize=(big?14:9)+Math.random()*12+"px";document.body.appendChild(e);const a=Math.random()*6.283,d=(big?110:50)+Math.random()*(big?130:50);e.animate([{transform:"translate(-50%,-50%) scale(.3)",opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(1) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:700+Math.random()*600,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=()=>e.remove()}}
+function rain(){if(RM)return;for(let i=0;i<46;i++){const e=document.createElement("span");e.className="pt";e.textContent="★✦♥✧"[i%4];e.style.color=["#ffd166","#ff8fab","#fff","#8fd3ff"][i%4];e.style.left=Math.random()*100+"vw";e.style.top="-30px";e.style.fontSize=12+Math.random()*16+"px";document.body.appendChild(e);const sw=(Math.random()-.5)*120;e.animate([{transform:"translate(0,0) rotate(0)"},{transform:`translate(${sw}px,${innerHeight+60}px) rotate(${Math.random()*720}deg)`}],{duration:1800+Math.random()*1600,delay:Math.random()*700,easing:"ease-in"}).onfinish=()=>e.remove()}}
+function flash(){if(RM)return;const f=document.createElement("div");f.className="flash";document.body.appendChild(f);setTimeout(()=>f.remove(),600)}
+function banner(s){if(RM)return;const e=document.createElement("div");e.className="lucky";e.textContent=s;document.body.appendChild(e);setTimeout(()=>e.remove(),2100)}
+let AC=null,mute=false;
+function tone(f,t0,d=.35,v=.1,type="sine"){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const ping=()=>{tone(1320,0,.25,.07,"triangle");tone(1760,.06,.25,.05,"triangle")};
+const chime=()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.07,.6,.08));
+const fanfare=()=>[523,659,784,1047,1319,1568,2093].forEach((f,i)=>tone(f,i*.08,.8,.09,"triangle"));
+const swish=()=>{for(let i=0;i<9;i++)tone(260+Math.random()*240,i*.055,.06,.035,"square")};
+const RN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const T={
+ja:{title:"ひとつの悩みに、<br>カードが答えます",lead:"悩みを選んで、心を落ち着けてカードを引いてください。大アルカナ22枚があなたへのメッセージを届けます。",note:"※ 占いはエンターテインメントです。前向きなヒントとしてお楽しみください。",
+steps:["悩みを選ぶ","引き方","カードを引く","結果"],q1:"いま、何について知りたいですか？",q2:"引き方を選んでください",
+cats:[["♡","恋愛","気になる人・恋の行方"],["✎","仕事","職場・勉強・キャリア"],["◈","お金","金運・使い方"],["☍","人間関係","友人・家族・同僚"],["☀︎","今日の運勢","今日のメッセージ"]],
+spreads:[["1","ワンオラクル","1枚で今のメッセージ"],["3","スリーカード","過去・現在・未来"]],
+pick:n=>`心の中で悩みを思い浮かべながら、カードを${n}枚選んでください`,shuffle:"シャッフル",left:n=>`あと ${n} 枚`,back:"← 戻る",
+pos1:["今のあなたへ"],pos3:["過去","現在","未来"],up:"正位置",rv:"逆位置",hint:"ヒント",
+sum:"まとめ",s0:"カードは全体的に追い風を示しています。自信をもって進んでください。",s1:"おおむね良い流れです。逆位置のカードが示す点だけ、少し気をつけて。",s2:"今は立ち止まって見直すと、流れが良い方向に変わるときです。",
+emp:["気になる人のことを考えると、うれしい気持ちと不安な気持ちが行ったり来たりしますよね。ここまで一人で考えてきたあなた、本当にお疲れさまです。","仕事や勉強のことで悩むのは、それだけ真剣に向き合っている証拠です。毎日がんばっている自分を、まずはしっかり認めてあげてくださいね。","お金のことは、誰にも相談しにくくて一人で抱えこみがちですよね。不安になるのは、未来をちゃんと考えているからこそです。","人との関係は、自分だけではどうにもならないこともあって、心が疲れてしまいますよね。それでも相手を大切に思うあなたは、とてもやさしい人です。","今日という一日をどう過ごそうか、少し気になってカードを引いてくれたんですね。その小さな気づかいが、もう良い一日の始まりです。"],
+flow3:(a,b,c)=>`過去には「${a}」という時期がありました。その経験を経て、今のあなたは「${b}」の中にいるようです。そしてこの先、流れは「${c}」へと向かっていきます。過去も今も、すべてが未来につながっていますよ。`,
+flow1:k=>`いまのあなたに届いているメッセージは「${k}」。このカードは、あなたが心の奥で本当は気づいていることを、そっと言葉にしてくれています。`,
+t0:"カード全体が、やさしい追い風を示しています。いま感じている小さな不安は、少しずつ晴れていくはずです。自分を信じて、一歩ずつ進んでみてください。",
+t1:"流れはおおむね良好です。逆位置のカードは「ここだけ気をつけてね」という小さなサイン。あなたを責めるためではなく、守るために出てきたカードなので、安心してくださいね。",
+t2:"もしかすると今、少し疲れていたり、思うように進まないと感じているのかもしれませんね。でも逆位置は「終わり」ではなく、「立ち止まって整えるとき」の合図。無理をせず、自分のペースを取り戻すことから始めましょう。",
+key:(n,h)=>`これからいちばん大切にしてほしいのは、「${n}」のカードがくれたヒント、「${h}」ということ。できることから、ひとつだけ試してみてください。`,
+key4:n=>`今日のお守りカードは「${n}」。ふとした瞬間にこのカードを思い出すと、気持ちがふっと軽くなりますよ。`,
+luck:n=>`特に「${n}」が正位置で出たのは、とても良いしるし。チャンスはもう、すぐそばまで来ています。`,
+close:["悩むのは、それだけ真剣に生きている証拠です。今日のあなたに、やさしい時間が訪れますように。","答えはいつも、あなたの心の中にあります。カードはその背中を少しだけ押すお手伝いです。","一人で抱えこみすぎず、ときには誰かに話してみてくださいね。それだけで、きっと心が軽くなります。"],ctaH:"占いのあとは、韓国語で気分転換♪",ctaP:"奈良県No.1楽しい韓国語教室 MIJHIN（韓国文化教育学院）",rsv:"レッスンを予約する",line:"LINEで友だち追加",again:"もう一度占う",copy:"結果をコピー",copied:"コピーしました"},
+ko:{title:"하나의 고민에<br>카드가 답해 드려요",lead:"고민을 고르고, 마음을 차분히 한 뒤 카드를 뽑아 보세요. 메이저 아르카나 22장이 당신에게 메시지를 전해요.",note:"※ 타로는 재미로 즐기는 콘텐츠예요. 긍정적인 힌트로 받아 주세요.",
+steps:["고민 선택","뽑는 방법","카드 뽑기","결과"],q1:"지금 무엇이 궁금하세요?",q2:"뽑는 방법을 골라 주세요",
+cats:[["♡","연애","마음에 둔 사람, 사랑의 행방"],["✎","일","직장, 공부, 커리어"],["◈","금전","금전운, 돈 쓰는 법"],["☍","인간관계","친구, 가족, 동료"],["☀︎","오늘의 운세","오늘의 메시지"]],
+spreads:[["1","원 카드","한 장으로 지금의 메시지"],["3","쓰리 카드","과거, 현재, 미래"]],
+pick:n=>`마음속으로 고민을 떠올리며 카드를 ${n}장 골라 주세요`,shuffle:"셔플",left:n=>`${n}장 남았어요`,back:"← 뒤로",
+pos1:["지금의 당신에게"],pos3:["과거","현재","미래"],up:"정방향",rv:"역방향",hint:"힌트",
+sum:"정리",s0:"카드가 전체적으로 순풍을 보여 주고 있어요. 자신감을 가지고 나아가세요.",s1:"대체로 좋은 흐름이에요. 역방향 카드가 말하는 부분만 조금 조심하세요.",s2:"지금은 잠시 멈춰서 돌아보면 흐름이 좋은 쪽으로 바뀌는 때예요.",
+emp:["마음에 둔 사람을 생각하면 설레다가도 금세 불안해지곤 하죠. 지금까지 혼자 고민해 온 당신, 정말 수고 많았어요.","일이나 공부 때문에 고민한다는 건, 그만큼 진심으로 마주하고 있다는 뜻이에요. 매일 애쓰는 나 자신을 먼저 꼭 인정해 주세요.","돈 이야기는 누구에게도 털어놓기 어려워서 혼자 끌어안기 쉽죠. 불안한 건 미래를 제대로 생각하고 있기 때문이에요.","사람 사이의 일은 나 혼자 어떻게 할 수 없는 부분도 있어서 마음이 지치기 쉬워요. 그래도 상대를 소중히 여기는 당신은 정말 다정한 사람이에요.","오늘 하루를 어떻게 보낼지 궁금해서 카드를 뽑아 주셨네요. 그 작은 관심이 벌써 좋은 하루의 시작이에요."],
+flow3:(a,b,c)=>`과거에는 '${a}'의 시기가 있었어요. 그 경험을 지나 지금의 당신은 '${b}' 속에 있는 것 같아요. 그리고 앞으로의 흐름은 '${c}' 쪽으로 향하고 있어요. 과거도 지금도, 모두 미래로 이어져 있답니다.`,
+flow1:k=>`지금 당신에게 도착한 메시지는 '${k}'. 이 카드는 당신이 마음속 깊이 사실은 알고 있는 것을 살며시 말로 꺼내 주고 있어요.`,
+t0:"카드 전체가 다정한 순풍을 보여 주고 있어요. 지금 느끼는 작은 불안은 조금씩 걷혀 갈 거예요. 자신을 믿고 한 걸음씩 나아가 보세요.",
+t1:"흐름은 대체로 좋아요. 역방향 카드는 '여기만 조심해' 하는 작은 신호예요. 당신을 탓하려는 게 아니라 지켜 주려고 나온 카드니까 안심하세요.",
+t2:"어쩌면 지금 조금 지쳐 있거나, 생각대로 안 풀린다고 느끼고 있을지도 몰라요. 하지만 역방향은 '끝'이 아니라 '잠시 멈춰서 정리할 때'라는 신호예요. 무리하지 말고, 내 속도를 되찾는 것부터 시작해요.",
+key:(n,h)=>`앞으로 가장 소중히 했으면 하는 건 '${n}' 카드가 준 힌트, '${h}'라는 거예요. 할 수 있는 것부터 딱 하나만 해 보세요.`,
+key4:n=>`오늘의 부적 카드는 '${n}'. 문득 이 카드를 떠올리면 마음이 한결 가벼워질 거예요.`,
+luck:n=>`특히 '${n}'가 정방향으로 나온 건 아주 좋은 신호예요. 기회가 벌써 바로 옆까지 와 있어요.`,
+close:["고민한다는 건 그만큼 진지하게 살고 있다는 증거예요. 오늘 당신에게 다정한 시간이 찾아오길 바라요.","답은 언제나 당신 마음속에 있어요. 카드는 그 등을 살짝 밀어 주는 역할일 뿐이에요.","너무 혼자 끌어안지 말고, 가끔은 누군가에게 이야기해 보세요. 그것만으로도 마음이 훨씬 가벼워질 거예요."],ctaH:"타로 다음엔 즐거운 한국어 시간♪",ctaP:"나라현 No.1 즐거운 한국어 교실 MIJHIN (한국문화교육학원)",rsv:"레슨 예약하기",line:"LINE 친구 추가",again:"다시 점치기",copy:"결과 복사",copied:"복사했어요"}
+};
+const H=window.claude?.hot;
+let S={lang:"ja",step:1,cat:0,n:1,res:[]};
+let order=[],picked=[];
+const $=id=>document.getElementById(id),stage=$("stage");
+const t=()=>T[S.lang];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+
+function save(){H?.snapshot(()=>S)}
+function setLang(l){
+  S.lang=l;document.documentElement.lang=l;
+  document.title=l==="ja"?"タロット占い":"타로 점";
+  $("l-ja").setAttribute("aria-pressed",l==="ja");$("l-ko").setAttribute("aria-pressed",l==="ko");
+  document.querySelectorAll("[data-i]").forEach(e=>e.innerHTML=t()[e.dataset.i]);
+  render(false);save();
+}
+function steps(){$("steps").innerHTML=t().steps.map((s,i)=>`<span class="${i+1===S.step?"on":""}">${i+1}. ${s}</span>`).join("")}
+function go(st){S.step=st;render(true);save()}
+function shuffle(){order=[...Array(22).keys()];for(let i=21;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}picked=[]}
+
+function render(scroll){
+  steps();const x=t();
+  if(S.step===1){
+    stage.innerHTML=`<h2>${x.q1}</h2><div class="grid">${x.cats.map((c,i)=>`<button class="opt" data-c="${i}"><b>${c[0]}</b><strong>${c[1]}</strong><small>${c[2]}</small></button>`).join("")}</div>`;
+    stage.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.cat=+b.dataset.c;go(2)});
+  }else if(S.step===2){
+    stage.innerHTML=`<h2>${x.q2}</h2><div class="grid" style="max-width:520px;margin:0 auto">${x.spreads.map(c=>`<button class="opt" data-n="${c[0]}"><b>${c[0]}</b><strong>${c[1]}</strong><small>${c[2]}</small></button>`).join("")}</div><button class="back" id="bk">${x.back}</button>`;
+    stage.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{S.n=+b.dataset.n;shuffle();go(3)});
+    $("bk").onclick=()=>go(1);
+  }else if(S.step===3){
+    if(!order.length)shuffle();
+    stage.innerHTML=`<h2>${x.cats[S.cat][1]}</h2><p class="deckhint">${x.pick(S.n)}</p><div class="deck" id="deck">${order.map((c,i)=>{const R=()=>Math.random()-.5;return `<button class="cb${picked.includes(i)?" picked":""}" data-k="${i}" style="--r:${(R()*10).toFixed(1)}deg;--x:${(R()*360).toFixed(0)}px;--y:${(R()*140).toFixed(0)}px;--rr:${(R()*240).toFixed(0)}deg" aria-label="card ${i+1}">${BACK}</button>`}).join("")}</div><div class="count" id="cnt">${x.left(S.n-picked.length)}</div><div class="acts"><button class="btn ghost" id="sh">${x.shuffle}</button></div><button class="back" id="bk">${x.back}</button>`;
+    stage.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k;if(picked.includes(k)||picked.length>=S.n)return;
+      picked.push(k);b.classList.add("picked");$("cnt").textContent=x.left(S.n-picked.length);
+      const q=b.getBoundingClientRect();burst(q.left+q.width/2,q.top+q.height/2,12);ping();
+      if(picked.length===S.n){S.res=picked.map(k=>({c:order[k],r:Math.random()<.3}));setTimeout(()=>go(4),800)}
+    });
+    if(!picked.length){$("deck").classList.add("shuf");if(AC)swish()}
+    $("sh").onclick=()=>{shuffle();render(false);swish()};
+    $("bk").onclick=()=>go(2);
+  }else{
+    reading(scroll);
+  }
+  if(scroll)stage.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function reading(anim){
+  const x=t(),L=S.lang,pos=S.n===1?x.pos1:x.pos3;
+  const slots=S.res.map((o,i)=>{const d=C[o.c][L];return `<div class="slot"><div class="pos">${pos[i]}</div><div class="flip${o.r?" rev":""}${anim?" wait":" open"}"><div class="inner"><div class="bk">${BACK}</div>${face(o.c,esc(d[0]))}</div></div></div>`}).join("");
+  const cards=S.res.map((o,i)=>{const d=C[o.c][L];const hint=S.cat<4?`<p class="hint">${x.hint}：${esc(d[3+S.cat])}</p>`:"";
+    return `<div class="rc${o.r?" r":""}"><div class="mini${o.r?" r":""}" style="background:${BG[o.c]}"><svg viewBox="0 0 100 110" aria-hidden="true">${A[o.c](BG[o.c])}</svg></div><div><span class="tag">${pos[i]} ・ ${o.r?x.rv:x.up}</span><h3>${RN[o.c]}　${esc(d[0])}</h3><p>${esc(o.r?d[2]:d[1])}</p>${hint}</div></div>`}).join("");
+  const rv=S.res.filter(o=>o.r).length,kw=o=>C[o.c][L][o.r?2:1],key=S.res[S.res.length-1],kd=C[key.c][L];
+  const lk=S.res.find(o=>!o.r&&LUCKY.includes(o.c)),seed=S.res.reduce((a,o)=>a+o.c,0)+S.cat;
+  const paras=[x.emp[S.cat],
+    S.n===3?x.flow3(kw(S.res[0]),kw(S.res[1]),kw(S.res[2])):x.flow1(kw(key)),
+    rv===0?x.t0:rv===1?x.t1:x.t2,
+    S.cat<4?x.key(kd[0],kd[3+S.cat]):x.key4(kd[0]),
+    lk?x.luck(C[lk.c][L][0]):"",
+    x.close[seed%x.close.length]].filter(Boolean);
+  const sum=paras.join("\n");
+  stage.innerHTML=`<h2>${x.cats[S.cat][1]}</h2><div class="spread">${slots}</div><div class="read hide" id="rd">${cards}<div class="sum"><h3>${x.sum}</h3>${paras.map(p=>`<p>${esc(p).replace(/「(.+?)」/g,"<mark>「$1」</mark>").replace(/&#39;(.+?)&#39;/g,"<mark>'$1'</mark>")}</p>`).join("")}</div><div class="cta"><h3>${x.ctaH}</h3><p>${x.ctaP}</p><div class="row"><a class="rsv" href="${RSV}" target="_blank" rel="noopener">${x.rsv}</a>${LINE_URL?`<a class="line" href="${LINE_URL}" target="_blank" rel="noopener">${x.line}</a>`:""}</div></div></div><div class="acts"><button class="btn" id="ag">${x.again}</button><button class="btn ghost" id="cp">${x.copy}</button></div>`;
+  const flips=[...stage.querySelectorAll(".flip")],rd=$("rd");
+  if(anim){
+    flips.forEach((f,i)=>setTimeout(()=>{
+      f.classList.remove("wait");f.classList.add("open","pop");
+      const o=S.res[i],lucky=!o.r&&LUCKY.includes(o.c),q=f.getBoundingClientRect();
+      flash();setTimeout(()=>burst(q.left+q.width/2,q.top+q.height/2,lucky?34:18,1),250);
+      if(lucky){fanfare();setTimeout(()=>{banner("LUCKY!");rain()},300)}else chime();
+    },900+i*1200));
+    setTimeout(()=>rd.classList.add("show"),1300+flips.length*1200);
+  }else rd.classList.add("show");
+  $("ag").onclick=()=>{order=[];picked=[];S.res=[];go(1)};
+  $("cp").onclick=async()=>{
+    const txt=[x.cats[S.cat][1],...S.res.map((o,i)=>{const d=C[o.c][L];return `【${pos[i]}】${d[0]}（${o.r?x.rv:x.up}）${o.r?d[2]:d[1]}`+(S.cat<4?` / ${d[3+S.cat]}`:"")}),sum].join("\n");
+    try{await navigator.clipboard.writeText(txt);$("cp").textContent=x.copied}catch(e){}
+  };
+}
+
+$("mute").onclick=()=>{mute=!mute;$("mute").setAttribute("aria-pressed",mute);if(!mute)ping()};
+document.addEventListener("pointerdown",()=>{if(!AC&&!mute)tone(1,0,.01,0)},{once:true});
+$("hc").innerHTML=[17,19,18].map(i=>`<div>${face(i,"")}</div>`).join("");
+$("l-ja").onclick=()=>setLang("ja");$("l-ko").onclick=()=>setLang("ko");
+function start(d){if(d&&d.lang)S={...S,...d};if(S.step===3)S.step=2;setLang(S.lang)}
+H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+</body>
+</html>
