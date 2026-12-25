@@ -61,6 +61,7 @@ nav .m a:hover{background:var(--line)}
     <a href="#about"><span class="ja">教室について</span><span class="ko">교실 소개</span></a>
     <a href="#course"><span class="ja">コース</span><span class="ko">코스</span></a>
     <a href="#trial"><span class="ja">無料体験</span><span class="ko">무료 체험</span></a>
+    <a href="#study"><span class="ja">学習サイト</span><span class="ko">학습 사이트</span></a>
     <a href="#fortune"><span class="ja">占い</span><span class="ko">운세</span></a>
     <a href="#shop"><span class="ja">ショップ</span><span class="ko">숍</span></a>
     <a href="#column"><span class="ja">コラム</span><span class="ko">칼럼</span></a>
@@ -171,6 +172,43 @@ nav .m a:hover{background:var(--line)}
 .pay{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 .pay span{background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700}
 </style>
+<style>
+#study{background:var(--blue);color:#fff}
+#study .lead{color:#e6ecff}
+.stg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:stretch}
+.stl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.stl div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:22px}
+.stl b{font-family:Jua,sans-serif;font-size:30px;color:var(--yel);display:block;line-height:1.1}
+.stl h3{font-size:19px;margin:8px 0 4px}
+.stl p{margin:0;font-size:15px;color:#e6ecff}
+.stc{background:#fff;color:#1b1d29;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.stc h3{font-size:22px}
+.stc p{margin:0;font-size:15px;color:#4b4e5e}
+.stc .soon{align-self:flex-start;background:var(--yel);font-weight:900;font-size:13px;padding:3px 12px;border-radius:999px}
+.stc .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:800px){.stg{grid-template-columns:1fr}}
+</style>
+<section id="study">
+ <div class="w">
+  <h2><span class="ja">MIJHIN 韓国語学習サイト</span><span class="ko">MIJHIN 한국어 학습 사이트</span></h2>
+  <p class="lead"><span class="ja">教室の授業に合わせて、単語から文法、練習問題まで、いつでもどこでも自分のペースで学べるオンライン学習サイトです。</span><span class="ko">교실 수업에 맞춰 단어부터 문법, 연습 문제까지 언제 어디서나 내 속도로 공부할 수 있는 온라인 학습 사이트예요.</span></p>
+  <div class="stg">
+   <div class="stl">
+    <div><b>단어</b><h3><span class="ja">単語</span><span class="ko">단어</span></h3><p><span class="ja">テーマ別の単語を、意味と一緒に覚えられます。</span><span class="ko">주제별 단어를 뜻과 함께 외울 수 있어요.</span></p></div>
+    <div><b>문법</b><h3><span class="ja">文法</span><span class="ko">문법</span></h3><p><span class="ja">基礎から一つずつ、文法をわかりやすく整理。</span><span class="ko">기초부터 하나씩 문법을 알기 쉽게 정리.</span></p></div>
+    <div><b>연습</b><h3><span class="ja">練習問題</span><span class="ko">연습 문제</span></h3><p><span class="ja">覚えた単語と文法を、練習問題で定着させます。</span><span class="ko">익힌 단어와 문법을 연습 문제로 확실히 다져요.</span></p></div>
+    <div><b>관리</b><h3><span class="ja">個別サポート</span><span class="ko">개별 관리</span></h3><p><span class="ja">会員登録すると、講師が一人ひとりの学習を個別に管理・サポートします。</span><span class="ko">회원 가입하면 강사가 한 사람 한 사람의 학습을 개별로 관리·지원해 드려요.</span></p></div>
+   </div>
+   <div class="stc">
+    <span class="soon"><span class="ja">有料講座 準備中</span><span class="ko">유료 강의 준비 중</span></span>
+    <h3><span class="ja">オンライン講座もまもなくスタート</span><span class="ko">온라인 강의도 곧 시작해요</span></h3>
+    <p><span class="ja">学習サイトでは、有料のオンライン講座サービスも準備中です。まずは会員登録して、無料の学習コンテンツから始めてみてください。</span><span class="ko">학습 사이트에서는 유료 온라인 강의 서비스도 준비하고 있어요. 먼저 회원 가입하고 무료 학습 콘텐츠부터 시작해 보세요.</span></p>
+    <a class="btn r" href="https://mijhin-korean-pics.activeebony65.chatgpt.site/"><span class="ja">学習サイトへ</span><span class="ko">학습 사이트로 가기</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
 <style>
 #fortune{background:#1d1029;color:#f6eedd}
 #fortune .lead{color:#c9b8d6}
